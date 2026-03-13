@@ -131,7 +131,7 @@ class Easebuzz extends Controller
             $amount = number_format($pr->amount, 2, '.', '');
             $productinfo = 'Payment for ' . $trn;
             $firstname = $pr->name ?? 'Customer';
-            $email = 'customer@dhankubera.com';
+            $email = 'customer@linkpay.com';
             $phone = $pr->mobile ?? '9999999999';
             $surl = url('/api/gateway/easebuzz/callback'); // Success URL
             $furl = url('/api/gateway/easebuzz/callback'); // Failure URL

@@ -13,6 +13,9 @@ return new class extends Migration
      */
     public function up()
     {
+        if (Schema::hasTable('providers')) {
+            return;
+        }
         Schema::create('providers', function (Blueprint $table) {
             $table->id();
             $table->timestamps();

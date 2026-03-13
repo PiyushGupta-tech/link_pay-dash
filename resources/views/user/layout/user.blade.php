@@ -40,7 +40,7 @@
 	<link rel="stylesheet" href="/admin_assets/vendors/font-awesome/css/font-awesome.min.css">
 	<link rel="stylesheet" href="/admin_assets/vendors/flatpickr/flatpickr.min.css">
     <link rel="stylesheet" href="/admin_assets/css/demo1/style.css">
-    <link rel="shortcut icon" href="/assets/images/logo/logo.png" />
+    <link rel="shortcut icon" href="/assets-home/images/logo/linkpay-logo-green.png" type="image/png" />
     
     @yield('css')
 </head>

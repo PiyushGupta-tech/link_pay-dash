@@ -1,7 +1,7 @@
 <nav class="sidebar">
     <div class="sidebar-header">
         <a href="/dashboard" class="sidebar-brand">
-            <img src="/assets-home/images/logo/logo.jpeg" alt="xpaisa" style="width: 70px;margin-left: 30px;">
+            <img src="/assets-home/images/logo/linkpay-logo-green.png" alt="LinkPay" class="sidebar-logo" style="max-width: 100%; width: 220px; max-height: 100px; height: auto; object-fit: contain;">
         </a>
         <div class="sidebar-toggler not-active">
             <span></span>

@@ -19,6 +19,16 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Whitelabel Mode
+    |--------------------------------------------------------------------------
+    | When true, referral-merchant UI (sidebar link, etc.) is hidden. Login
+    | redirect by referral code still works so entering a code can send you
+    | to the referral-merchants page when not in whitelabel.
+    */
+    'whitelabel' => (bool) env('APP_WHITELABEL', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |

@@ -10,7 +10,7 @@
     <title>{{ setting('app_name') }} - Admin Panel</title>
 
     <!-- Favicon - Using the common path for consistency -->
-    <link rel="shortcut icon" href="/assets-home/images/logo/logo.jpeg" />
+    <link rel="shortcut icon" href="/assets-home/images/logo/linkpay-logo-green.png" type="image/png" />
 
     <!-- Google Fonts (Inter - for consistency across app, will override Roboto where specified) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,49 +24,47 @@
     <link rel="stylesheet" href="/admin_assets/vendors/datatables.net-bs5/dataTables.bootstrap5.css">
     <link rel="stylesheet" href="/admin_assets/vendors/flatpickr/flatpickr.min.css">
     <link rel="stylesheet" href="/admin_assets/vendors/sweetalert2/sweetalert2.min.css">
-    <link rel="stylesheet" href="/admin_assets/vendors/pickr/themes/classic.min.css">
-
-    <!-- Original Inject CSS -->
+    {{-- Pickr, flag-icon, dropzone, dropify: load async so dashboard paints faster --}}
+    <link rel="stylesheet" href="/admin_assets/vendors/pickr/themes/classic.min.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="/admin_assets/fonts/feather-font/css/iconfont.css">
-    <link rel="stylesheet" href="/admin_assets/vendors/flag-icon-css/css/flag-icon.min.css">
-    <link rel="stylesheet" href="/admin_assets/vendors/select2/select2.min.css">
-    <link rel="stylesheet" href="/admin_assets/vendors/jquery-tags-input/jquery.tagsinput.min.css">
-    <link rel="stylesheet" href="/admin_assets/vendors/dropzone/dropzone.min.css">
-    <link rel="stylesheet" href="/admin_assets/vendors/dropify/dist/dropify.min.css">
+    <link rel="stylesheet" href="/admin_assets/vendors/flag-icon-css/css/flag-icon.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/admin_assets/vendors/select2/select2.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/admin_assets/vendors/jquery-tags-input/jquery.tagsinput.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/admin_assets/vendors/dropzone/dropzone.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/admin_assets/vendors/dropify/dist/dropify.min.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="/admin_assets/vendors/font-awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" href="/admin_assets/vendors/flatpickr/flatpickr.min.css">
 
-    <!-- Original Layout styles (NobleUI's default theme) -->
+    <!-- Original Layout styles (NobleUI) - preload for faster LCP -->
+    <link rel="preload" href="/admin_assets/css/demo1/style.css" as="style">
     <link rel="stylesheet" href="/admin_assets/css/demo1/style.css">
 
     <!-- Custom Admin Styles (Overrides) -->
     <style>
         :root {
-            /* NEW ORANGE THEME */
-            --primary-orange: #F15A22;
-            --light-cream: #FFEDD5;
+            /* GREEN THEME - Matches LinkPay logo */
+            --primary-orange: #16A34A;
+            --light-cream: #F0FDF4;
             --white: #FFFFFF;
             --text-dark: #1F2937;
             --text-light: #6B7280;
             
-            --primary-admin-color: #F15A22;
+            --primary-admin-color: #16A34A;
             --secondary-admin-color: #6c757d;
             
-            /* Orange Sidebar Colors */
             --sidebar-admin-bg: #FFFFFF;
             --sidebar-admin-text: #1F2937;
-            --sidebar-admin-hover-bg: rgba(241, 90, 34, 0.1);
-            --sidebar-admin-active-bg: #F15A22;
+            --sidebar-admin-hover-bg: rgba(22, 163, 74, 0.1);
+            --sidebar-admin-active-bg: #16A34A;
             --sidebar-admin-active-text: #FFFFFF;
 
             --navbar-admin-bg: #FFFFFF;
-            --page-bg: #FFEDD5;
+            --page-bg: #F0FDF4;
             --text-color-dark: #1F2937;
             --text-color-light: #6B7280;
             --card-bg: #FFFFFF;
             --border-radius-md: 0.5rem;
-            --shadow-sm: 0 2px 8px rgba(241, 90, 34, 0.1);
-            --shadow-md: 0 6px 20px rgba(241, 90, 34, 0.15);
+            --shadow-sm: 0 2px 8px rgba(22, 163, 74, 0.12);
+            --shadow-md: 0 6px 20px rgba(22, 163, 74, 0.18);
         }
 
         /* --- Global Overrides - LOCK HORIZONTAL SCROLL --- */
@@ -114,7 +112,7 @@
             background-color: #FFFFFF !important;
             background: #FFFFFF !important;
             border-right: 3px solid var(--primary-orange) !important;
-            box-shadow: 4px 0 20px rgba(241, 90, 34, 0.1) !important;
+            box-shadow: 4px 0 20px rgba(22, 163, 74, 0.12) !important;
             transition: width 0.3s ease !important;
             overflow-x: hidden !important;
             overflow-y: hidden !important;
@@ -156,12 +154,13 @@
         .sidebar .sidebar-header {
             background-color: #FFFFFF !important;
             border-bottom: 3px solid var(--primary-orange) !important;
-            padding: 1rem !important;
+            padding: 1.25rem 0.75rem !important;
             text-align: center !important;
             margin-bottom: 0 !important;
             position: relative !important;
             flex-shrink: 0 !important;
-            height: 90px !important;
+            min-height: 130px !important;
+            height: auto !important;
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
@@ -175,14 +174,15 @@
             justify-content: center !important;
             padding: 0 !important;
             width: 100% !important;
+            max-width: 100% !important;
             height: 100% !important;
         }
         
         .sidebar .sidebar-brand img,
         .sidebar .sidebar-logo {
-            max-width: 180px !important;
-            max-height: 60px !important;
-            width: auto !important;
+            max-width: 240px !important;
+            max-height: 100px !important;
+            width: 100% !important;
             height: auto !important;
             display: block !important;
             object-fit: contain !important;
@@ -190,12 +190,35 @@
         
         body.sidebar-folded .sidebar .sidebar-brand img,
         body.sidebar-folded .sidebar .sidebar-logo {
-            max-width: 55px !important;
-            max-height: 55px !important;
+            max-width: 52px !important;
+            max-height: 52px !important;
+        }
+        
+        /* Keep LinkPay logo visible when sidebar is folded (theme uses display:none and opacity:0) */
+        .sidebar-folded .sidebar .sidebar-header .sidebar-brand,
+        body.sidebar-folded .sidebar .sidebar-header .sidebar-brand,
+        .sidebar-folded:not(.open-sidebar-folded) .sidebar .sidebar-header .sidebar-brand,
+        body.sidebar-folded:not(.open-sidebar-folded) .sidebar .sidebar-header .sidebar-brand {
+            display: flex !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        .sidebar-folded .sidebar .sidebar-header .sidebar-brand img,
+        .sidebar-folded .sidebar .sidebar-header .sidebar-logo,
+        body.sidebar-folded .sidebar .sidebar-header .sidebar-brand img,
+        body.sidebar-folded .sidebar .sidebar-header .sidebar-logo {
+            max-width: 52px !important;
+            max-height: 52px !important;
+            display: block !important;
+            visibility: visible !important;
+            object-fit: contain !important;
         }
         
         body.sidebar-folded .sidebar .sidebar-header {
             padding: 0.5rem !important;
+            min-height: 70px !important;
             height: 70px !important;
         }
         
@@ -210,7 +233,7 @@
             overflow-y: auto !important;
             overflow-x: hidden !important;
             flex: 1 !important;
-            height: calc(100vh - 90px) !important;
+            height: calc(100vh - 130px) !important;
             width: 100% !important;
             max-width: 250px !important;
         }
@@ -302,7 +325,7 @@
         }
         
         .sidebar .sidebar-body::-webkit-scrollbar-track {
-            background: rgba(241, 90, 34, 0.05) !important;
+            background: rgba(22, 163, 74, 0.05) !important;
         }
         
         .sidebar .sidebar-body::-webkit-scrollbar-thumb {
@@ -456,7 +479,7 @@
         .navbar {
             background-color: var(--navbar-admin-bg) !important;
             border-bottom: 3px solid var(--primary-orange) !important;
-            box-shadow: 0 4px 12px rgba(241, 90, 34, 0.1) !important;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.1) !important;
         }
         .navbar .navbar-brand {
             color: var(--text-color-dark) !important;
@@ -491,7 +514,7 @@
             background-color: var(--card-bg) !important;
             border-radius: 12px !important;
             box-shadow: var(--shadow-sm) !important;
-            border: 1px solid rgba(241, 90, 34, 0.2) !important;
+            border: 1px solid rgba(22, 163, 74, 0.2) !important;
             margin-bottom: 1.5rem !important;
         }
         .card-header {
@@ -537,11 +560,11 @@
         .form-control {
             border-radius: var(--border-radius-md) !important;
             padding: 0.75rem 1rem !important;
-            border: 2px solid rgba(241, 90, 34, 0.3) !important;
+            border: 2px solid rgba(22, 163, 74, 0.3) !important;
         }
         .form-control:focus {
             border-color: var(--primary-orange) !important;
-            box-shadow: 0 0 0 0.2rem rgba(241, 90, 34, 0.25) !important;
+            box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.25) !important;
         }
         .form-label, label {
             font-weight: 600 !important;
@@ -563,10 +586,10 @@
             color: #FFFFFF !important;
         }
         .btn-primary:hover {
-            background-color: #D14A15 !important;
-            border-color: #D14A15 !important;
+            background-color: #15803D !important;
+            border-color: #15803D !important;
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(241, 90, 34, 0.3) !important;
+            box-shadow: 0 6px 20px rgba(22, 163, 74, 0.3) !important;
         }
         .btn-secondary {
             background-color: var(--white) !important;
@@ -605,7 +628,7 @@
             border: none !important;
         }
         .swal2-confirm:hover {
-            background-color: #D14A15 !important;
+            background-color: #15803D !important;
         }
         /* Mobile navbar toggler styling (NobleUI has one, ensure it's visible) */
         .navbar .sidebar-toggler {
@@ -633,7 +656,7 @@
             background-color: #FFFFFF !important;
             background: #FFFFFF !important;
             border-right: 3px solid var(--primary-orange) !important;
-            box-shadow: 4px 0 20px rgba(241, 90, 34, 0.1) !important;
+            box-shadow: 4px 0 20px rgba(22, 163, 74, 0.12) !important;
         }
         .sidebar-light .sidebar .sidebar-body,
         .sidebar-light .sidebar .sidebar-header {
@@ -666,7 +689,7 @@
             color: var(--primary-orange) !important;
         }
         .sidebar-light .sidebar .nav-item .nav-link[aria-expanded="true"] + .collapse {
-            background-color: rgba(241, 90, 34, 0.05) !important;
+            background-color: rgba(22, 163, 74, 0.05) !important;
         }
         .sidebar-light .sidebar .nav-category {
             color: var(--primary-orange) !important;
@@ -683,7 +706,7 @@
             margin-top: 10px;
         }
 
-        /* ========== COMPREHENSIVE ORANGE OVERRIDE - FORCE ALL BLUES TO ORANGE ========== */
+        /* ========== COMPREHENSIVE PURPLE OVERRIDE - Match merchant theme ========== */
         
         /* FORCE WHITE SIDEBAR - Override everything */
         .sidebar,
@@ -713,7 +736,7 @@
             color: var(--primary-orange) !important;
         }
         a:hover, .text-primary:hover {
-            color: #D14A15 !important;
+            color: #15803D !important;
         }
 
         /* Override active/focus states */
@@ -765,7 +788,7 @@
             border-color: var(--primary-orange) !important;
         }
         .pagination .page-link:hover {
-            background-color: rgba(241, 90, 34, 0.1) !important;
+            background-color: rgba(22, 163, 74, 0.1) !important;
             border-color: var(--primary-orange) !important;
             color: var(--primary-orange) !important;
         }
@@ -775,7 +798,7 @@
             background-color: var(--primary-orange) !important;
         }
         .select2-container--default .select2-results__option--selected {
-            background-color: rgba(241, 90, 34, 0.2) !important;
+            background-color: rgba(22, 163, 74, 0.2) !important;
         }
 
         /* FORCE sidebar link active color - most specific selector */
@@ -805,8 +828,93 @@
 
         /* Override any border colors */
         .border, .border-top, .border-bottom, .border-left, .border-right {
-            border-color: rgba(241, 90, 34, 0.2) !important;
+            border-color: rgba(22, 163, 74, 0.2) !important;
         }
+
+        /* ===== PROFESSIONAL DASHBOARD STYLES ===== */
+        .page-content { padding: 1.5rem; background: #F7FBF8; min-height: calc(100vh - 60px); }
+        .page-title { font-size: 1.35rem; font-weight: 700; color: var(--text-color-dark); margin-bottom: 1.25rem; letter-spacing: -0.02em; }
+        .pro-card, .card.pro-card {
+            background: #FFFFFF !important;
+            border-radius: 12px !important;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 14px rgba(22, 163, 74, 0.06) !important;
+            border: 1px solid rgba(22, 163, 74, 0.1) !important;
+            overflow: hidden;
+        }
+        .pro-card .card-header {
+            background: linear-gradient(135deg, #F0FDF4 0%, #ECFDF5 100%) !important;
+            border-bottom: 2px solid rgba(22, 163, 74, 0.2) !important;
+            padding: 1rem 1.25rem !important;
+            font-weight: 700 !important;
+            color: var(--text-color-dark) !important;
+        }
+        .pro-card .card-body { padding: 1.25rem 1.5rem !important; }
+        .pro-table thead th {
+            background: linear-gradient(180deg, #F0FDF4 0%, #ECFDF5 100%) !important;
+            color: var(--text-color-dark) !important;
+            font-weight: 600 !important;
+            font-size: 0.8rem !important;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.85rem 1rem !important;
+            border-bottom: 2px solid rgba(22, 163, 74, 0.2) !important;
+        }
+        .pro-table tbody td { padding: 0.9rem 1rem !important; vertical-align: middle !important; color: var(--text-color-dark) !important; }
+        .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+        .stat-box {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 1.25rem;
+            border: 1px solid rgba(22, 163, 74, 0.12);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .stat-box .stat-label { font-size: 0.8rem; font-weight: 600; color: var(--text-color-light); text-transform: uppercase; margin-bottom: 0.35rem; }
+        .stat-box .stat-value { font-size: 1.5rem; font-weight: 700; color: var(--text-color-dark); }
+        .filter-bar { background: linear-gradient(135deg, #F0FDF4 0%, #ECFDF5 100%); border: 1px solid rgba(22, 163, 74, 0.15); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+
+        /* ===== COOL ANIMATIONS (all admin pages) ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-16px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .page-content { animation: fadeInUp 0.5s ease-out; }
+        .card, .pro-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover, .pro-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(22, 163, 74, 0.15), 0 4px 12px rgba(0,0,0,0.06) !important;
+        }
+        .stat-box {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .stat-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(22, 163, 74, 0.18) !important;
+        }
+        .btn {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .btn:hover:not(:disabled) { transform: translateY(-2px); }
+        .btn:active:not(:disabled) { transform: translateY(0); }
+        .table tbody tr { transition: background-color 0.25s ease; }
+        .table tbody tr:hover { background-color: rgba(22, 163, 74, 0.08) !important; }
+        .page-title { animation: slideInLeft 0.5s ease-out; }
+        .stat-row .stat-box:nth-child(1) { animation: scaleIn 0.4s ease-out 0.05s both; }
+        .stat-row .stat-box:nth-child(2) { animation: scaleIn 0.4s ease-out 0.1s both; }
+        .stat-row .stat-box:nth-child(3) { animation: scaleIn 0.4s ease-out 0.15s both; }
+        .stat-row .stat-box:nth-child(4) { animation: scaleIn 0.4s ease-out 0.2s both; }
+        .stat-row .stat-box:nth-child(5) { animation: scaleIn 0.4s ease-out 0.25s both; }
+        .form-control, select { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
     </style>
     @yield('css')
 </head>
@@ -853,7 +961,6 @@
     <script src="/admin_assets/vendors/dropify/dist/dropify.min.js"></script>
     <script src="/admin_assets/vendors/pickr/pickr.min.js"></script>
     <script src="/admin_assets/vendors/moment/moment.min.js"></script>
-    <script src="/admin_assets/vendors/flatpickr/flatpickr.min.js"></script>
 
     <!-- Original Inject JS -->
     <script src="/admin_assets/vendors/feather-icons/feather.min.js"></script>
@@ -923,11 +1030,11 @@
         });
     </script>
 
-    <!-- FORCE ORANGE THEME & WHITE SIDEBAR - Remove any blue/dark colors dynamically -->
+    <!-- FORCE PURPLE THEME & WHITE SIDEBAR - Same as merchant -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Force orange theme and white sidebar
-            const orangeColor = '#F15A22';
+            // Force purple theme (match merchant) and white sidebar
+            const orangeColor = '#16A34A';
             const whiteColor = '#FFFFFF';
             
             // Override any inline styles with blue colors
@@ -994,8 +1101,7 @@
                     }
                 });
                 
-                // Specifically target sidebar - FORCE WHITE
-                const sidebar = document.querySelector('.sidebar');
+                // Specifically target sidebar - FORCE WHITE (reuse sidebar from above)
                 if (sidebar) {
                     sidebar.style.setProperty('background-color', whiteColor, 'important');
                     sidebar.style.setProperty('background', whiteColor, 'important');

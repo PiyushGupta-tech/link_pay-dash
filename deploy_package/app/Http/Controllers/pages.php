@@ -1243,7 +1243,7 @@ private function formatStatus($status) {
         }
         
         // Get company/site settings
-        $siteName = Setting::where('name', 'app_name')->value('value') ?? 'Dhankubera';
+        $siteName = Setting::where('name', 'app_name')->value('value') ?? 'LinkPay';
         $siteEmail = Setting::where('name', 'app_email')->value('value') ?? '';
         $sitePhone = Setting::where('name', 'app_phone')->value('value') ?? '';
         $siteAddress = Setting::where('name', 'app_address')->value('value') ?? '';

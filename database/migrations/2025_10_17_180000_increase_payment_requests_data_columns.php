@@ -14,12 +14,14 @@ return new class extends Migration
      */
     public function up()
     {
-        // Use raw SQL to modify columns without requiring doctrine/dbal
-        DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data1 TEXT NULL');
-        DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data2 TEXT NULL');
-        DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data3 TEXT NULL');
-        DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data4 TEXT NULL');
-        DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data5 TEXT NULL');
+        // MySQL-specific: MODIFY COLUMN not supported on SQLite (skip on sqlite)
+        if (DB::getDriverName() !== 'sqlite') {
+            DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data1 TEXT NULL');
+            DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data2 TEXT NULL');
+            DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data3 TEXT NULL');
+            DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data4 TEXT NULL');
+            DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data5 TEXT NULL');
+        }
     }
 
     /**
@@ -29,12 +31,13 @@ return new class extends Migration
      */
     public function down()
     {
-        // Revert back to VARCHAR(255)
-        DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data1 VARCHAR(255) NULL');
-        DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data2 VARCHAR(255) NULL');
-        DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data3 VARCHAR(255) NULL');
-        DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data4 VARCHAR(255) NULL');
-        DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data5 VARCHAR(255) NULL');
+        if (DB::getDriverName() !== 'sqlite') {
+            DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data1 VARCHAR(255) NULL');
+            DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data2 VARCHAR(255) NULL');
+            DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data3 VARCHAR(255) NULL');
+            DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data4 VARCHAR(255) NULL');
+            DB::statement('ALTER TABLE payment_requests MODIFY COLUMN data5 VARCHAR(255) NULL');
+        }
     }
 };
 

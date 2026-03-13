@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment Session Expired - DhanKubera</title>
+    <title>Payment Session Expired - LinkPay</title>
     <style>
         * {
             margin: 0;
@@ -299,12 +299,12 @@
 
             <div class="actions">
                 <a href="/" class="btn btn-primary">Go to Homepage</a>
-                <a href="mailto:support@dhankubera.com" class="btn btn-secondary">Contact Support</a>
+                <a href="mailto:support@linkpay.com" class="btn btn-secondary">Contact Support</a>
             </div>
         </div>
 
         <div class="footer">
-            Need help? Contact <a href="mailto:support@dhankubera.com" class="support-link">support@dhankubera.com</a>
+            Need help? Contact <a href="mailto:support@linkpay.com" class="support-link">support@linkpay.com</a>
         </div>
     </div>
 </body>

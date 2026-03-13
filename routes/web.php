@@ -16,6 +16,11 @@ use App\Http\Controllers\pages;
 |
  */
 
+// Favicon: avoid 404 when browser requests /favicon.ico
+Route::get('/favicon.ico', function () {
+    return redirect(url('assets-home/images/logo/linkpay-logo-green.png'), 302);
+});
+
 Route::get('/', function () {
     try {
         if (session()->has('userlogin')) {
@@ -93,6 +98,10 @@ Route::middleware(['isUser'])->group(function () {
     Route::get('/user/add-fund-history', [pages::class, "user_add_fund_history"]);
     Route::get('/user/payin_report', [pages::class, "payin_report"]);
     Route::get('/user/payout_report', [pages::class, "payout_report"]);
+    Route::get('/user/referral-merchants', [pages::class, "referral_merchants"]);
+    Route::get('/user/referral-merchants/{userid}/payin-report', [pages::class, "referral_merchant_payin_report"]);
+    Route::get('/user/referral-merchants/{userid}/payout-report', [pages::class, "referral_merchant_payout_report"]);
+    Route::get('/user/referral-merchants/{userid}/ledger', [pages::class, "referral_merchant_ledger"]);
     // Route::get('/user/card_income', [pages::class, "card_income"]); // REMOVED: Card transactions not needed
     Route::get('/user/settlement_report', [pages::class, "settlement_report"]);
     Route::get('/user/settlement/invoice/{id}', [pages::class, "settlement_invoice"])->name('user.settlement.invoice');

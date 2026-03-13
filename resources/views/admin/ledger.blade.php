@@ -8,9 +8,9 @@
 <style>
     /* ORANGE THEME - NO GRADIENTS */
     .card-header {
-        background: #FFEDD5 !important;
-        color: #F15A22 !important;
-        border-bottom: 3px solid #F15A22 !important;
+        background: #F0FDF4 !important;
+        color: #16A34A !important;
+        border-bottom: 3px solid #16A34A !important;
         padding: 1.5rem 2rem;
         border-radius: 12px 12px 0 0;
     }
@@ -18,7 +18,7 @@
         margin-bottom: 0;
         font-weight: 700;
         font-size: 1.4rem;
-        color: #F15A22 !important;
+        color: #16A34A !important;
     }
     
     /* Status summary cards - ORANGE THEME */
@@ -29,21 +29,21 @@
         background: white;
         border-radius: 12px;
         padding: 1.5rem;
-        box-shadow: 0 4px 15px rgba(241, 90, 34, 0.15);
+        box-shadow: 0 4px 15px rgba(22, 163, 74, 0.15);
         border-left: 4px solid;
         transition: transform 0.2s ease;
         margin-bottom: 1rem;
     }
     .status-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(241, 90, 34, 0.25);
+        box-shadow: 0 6px 20px rgba(22, 163, 74, 0.25);
     }
     .status-card.pending {
         border-left-color: #F59E0B;
         background: #FFFFFF;
     }
     .status-card.success {
-        border-left-color: #F15A22;
+        border-left-color: #16A34A;
         background: #FFFFFF;
     }
     .status-card.failed {
@@ -69,10 +69,10 @@
         color: #D97706;
     }
     .status-card.success .count {
-        color: #F15A22;
+        color: #16A34A;
     }
     .status-card.success .label {
-        color: #D14A15;
+        color: #15803D;
     }
     .status-card.failed .count {
         color: #DC2626;
@@ -85,26 +85,26 @@
     .table-container {
         background: white;
         border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(241, 90, 34, 0.15);
+        box-shadow: 0 4px 15px rgba(22, 163, 74, 0.15);
         overflow: hidden;
         margin-top: 1rem;
-        border: 1px solid rgba(241, 90, 34, 0.2);
+        border: 1px solid rgba(22, 163, 74, 0.2);
     }
     .table-header-section {
-        background: #FFEDD5;
+        background: #F0FDF4;
         padding: 1.5rem;
-        border-bottom: 2px solid #F15A22;
+        border-bottom: 2px solid #16A34A;
     }
     .table-header-section h6 {
         margin: 0;
-        color: #F15A22;
+        color: #16A34A;
         font-weight: 700;
         font-size: 1.1rem;
     }
     
     .table thead th {
-        background: #FFEDD5 !important;
-        color: #F15A22 !important;
+        background: #F0FDF4 !important;
+        color: #16A34A !important;
         font-weight: 700;
         border: none;
         padding: 1.2rem 1rem;
@@ -122,8 +122,8 @@
     }
 
     .ledger-table thead th {
-        background: #FFEDD5 !important;
-        color: #F15A22 !important;
+        background: #F0FDF4 !important;
+        color: #16A34A !important;
         font-weight: 700;
         border: none;
         padding: 1.2rem 1rem;
@@ -318,7 +318,7 @@
         left: 0;
         right: 0;
         height: 2px;
-        background: #F15A22;
+        background: #16A34A;
     }
     
     .table tbody td {
@@ -331,7 +331,7 @@
     .table tbody td:first-child {
         text-align: center;
         font-weight: 700;
-        color: #F15A22;
+        color: #16A34A;
     }
     .table tbody td:nth-child(2),
     .table tbody td:nth-child(3) {
@@ -358,15 +358,15 @@
         transition: all 0.2s ease;
     }
     .table tbody tr:hover {
-        background: rgba(241, 90, 34, 0.05);
+        background: rgba(22, 163, 74, 0.05);
         transform: scale(1.005);
-        box-shadow: 0 2px 8px rgba(241, 90, 34, 0.2);
+        box-shadow: 0 2px 8px rgba(22, 163, 74, 0.2);
     }
     .table tbody tr:nth-child(even) {
         background-color: #fafbfc;
     }
     .table tbody tr:nth-child(even):hover {
-        background: rgba(241, 90, 34, 0.05);
+        background: rgba(22, 163, 74, 0.05);
     }
     
     /* Enhanced status badges - ORANGE THEME */
@@ -383,7 +383,7 @@
         min-width: 100px;
         text-align: center;
         justify-content: center;
-        box-shadow: 0 2px 8px rgba(241, 90, 34, 0.15);
+        box-shadow: 0 2px 8px rgba(22, 163, 74, 0.15);
     }
     .status-badge.pending {
         background: #F59E0B;
@@ -391,9 +391,9 @@
         box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
     }
     .status-badge.success {
-        background: #F15A22;
+        background: #16A34A;
         color: white;
-        box-shadow: 0 4px 12px rgba(241, 90, 34, 0.4);
+        box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4);
     }
     .status-badge.failed {
         background: #DC2626;
@@ -407,8 +407,8 @@
         padding: 0.5rem 0.75rem;
         border-radius: 6px;
         font-weight: 700;
-        color: #F15A22;
-        border: 2px solid #F15A22;
+        color: #16A34A;
+        border: 2px solid #16A34A;
         display: inline-block;
         min-width: 80px;
     }
@@ -420,19 +420,19 @@
         border-radius: 6px;
         font-weight: 600;
         color: #1F2937;
-        border: 2px solid #F15A22;
+        border: 2px solid #16A34A;
         display: inline-block;
         min-width: 100px;
     }
     
     /* Transaction ID styling - ORANGE THEME */
     .transaction-id {
-        background: #FFEDD5;
+        background: #F0FDF4;
         padding: 0.5rem 0.75rem;
         border-radius: 6px;
         font-weight: 600;
-        color: #F15A22;
-        border: 1px solid #F15A22;
+        color: #16A34A;
+        border: 1px solid #16A34A;
         display: inline-block;
         min-width: 120px;
         font-family: 'Courier New', monospace;
@@ -445,7 +445,7 @@
         border-radius: 6px;
         font-weight: 600;
         color: #1F2937;
-        border: 1px solid rgba(241, 90, 34, 0.3);
+        border: 1px solid rgba(22, 163, 74, 0.3);
         display: inline-block;
         min-width: 120px;
     }
@@ -455,16 +455,16 @@
         padding: 3rem 2rem;
         text-align: center;
         background: #FFFFFF;
-        border: 2px dashed #F15A22;
+        border: 2px dashed #16A34A;
         border-radius: 12px;
     }
     .empty-state i {
         font-size: 4rem;
-        color: #F15A22;
+        color: #16A34A;
         margin-bottom: 1rem;
     }
     .empty-state h5 {
-        color: #F15A22;
+        color: #16A34A;
         margin-bottom: 0.5rem;
         font-weight: 700;
     }
@@ -479,21 +479,21 @@
         justify-content: center;
     }
     .page-link {
-        color: #F15A22;
-        border: 2px solid #F15A22;
+        color: #16A34A;
+        border: 2px solid #16A34A;
         margin: 0 0.2rem;
         border-radius: 6px;
         transition: all 0.3s ease;
         font-weight: 600;
     }
     .page-link:hover {
-        background: rgba(241, 90, 34, 0.1);
-        color: #F15A22;
-        border-color: #F15A22;
+        background: rgba(22, 163, 74, 0.1);
+        color: #16A34A;
+        border-color: #16A34A;
     }
     .page-item.active .page-link {
-        background: #F15A22;
-        border-color: #F15A22;
+        background: #16A34A;
+        border-color: #16A34A;
         color: white;
     }
     
@@ -508,11 +508,11 @@
         padding: 1.5rem;
         box-shadow: 0 4px 15px rgba(0,0,0,0.08);
         margin-bottom: 1.5rem;
-        border-left: 4px solid #F15A22;
+        border-left: 4px solid #16A34A;
     }
     
     .analytics-card h6 {
-        color: #F15A22;
+        color: #16A34A;
         font-weight: 700;
         margin-bottom: 1rem;
         font-size: 1.1rem;
@@ -530,7 +530,7 @@
     .metric-value {
         font-size: 2rem;
         font-weight: 700;
-        color: #F15A22;
+        color: #16A34A;
         margin-bottom: 0.5rem;
     }
     
@@ -557,7 +557,7 @@
     }
     
     .analytics-tabs .nav-link {
-        color: #F15A22;
+        color: #16A34A;
         font-weight: 600;
         border: none;
         border-bottom: 2px solid transparent;
@@ -566,13 +566,13 @@
     }
     
     .analytics-tabs .nav-link.active {
-        color: #F15A22;
-        border-bottom-color: #F15A22;
+        color: #16A34A;
+        border-bottom-color: #16A34A;
         background: none;
     }
     
     .analytics-tabs .nav-link:hover {
-        border-bottom-color: #F15A22;
+        border-bottom-color: #16A34A;
         background: rgba(21, 101, 192, 0.1);
     }
     
@@ -581,8 +581,8 @@
     }
     
     .top-users-table th {
-        background: #FFEDD5;
-        color: #F15A22;
+        background: #F0FDF4;
+        color: #16A34A;
         font-weight: 700;
         border: none;
         padding: 0.75rem;
@@ -595,7 +595,7 @@
     }
     
     .user-rank {
-        background: linear-gradient(135deg, #F15A22 0%, #D14A15 100%);
+        background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
         color: white;
         border-radius: 50%;
         width: 30px;
@@ -608,7 +608,7 @@
     }
     
     .gateway-badge {
-        background: linear-gradient(135deg, #F15A22 0%, #F15A22 100%);
+        background: linear-gradient(135deg, #16A34A 0%, #16A34A 100%);
         color: white;
         padding: 0.25rem 0.75rem;
         border-radius: 15px;
@@ -626,7 +626,7 @@
     .time-filter-btn {
         background: #FFFFFF;
         color: #6c757d;
-        border: 2px solid #F15A22;
+        border: 2px solid #16A34A;
         padding: 0.5rem 1rem;
         border-radius: 20px;
         font-weight: 600;
@@ -636,16 +636,16 @@
     }
     
     .time-filter-btn:hover {
-        background: #FFEDD5;
-        color: #F15A22;
-        border-color: #F15A22;
+        background: #F0FDF4;
+        color: #16A34A;
+        border-color: #16A34A;
         transform: translateY(-1px);
     }
     
     .time-filter-btn.active {
-        background: linear-gradient(135deg, #F15A22 0%, #D14A15 100%);
+        background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
         color: white;
-        border-color: #F15A22;
+        border-color: #16A34A;
         box-shadow: 0 4px 12px rgba(21, 101, 192, 0.4);
     }
     
@@ -668,15 +668,15 @@
     }
     
     .chart-type-btn:hover {
-        background: #FFEDD5;
-        color: #F15A22;
-        border-color: #F15A22;
+        background: #F0FDF4;
+        color: #16A34A;
+        border-color: #16A34A;
     }
     
     .chart-type-btn.active {
-        background: linear-gradient(135deg, #F15A22 0%, #D14A15 100%);
+        background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
         color: white;
-        border-color: #F15A22;
+        border-color: #16A34A;
     }
     
     .recent-activity-item {
@@ -684,7 +684,7 @@
         border-radius: 8px;
         padding: 1rem;
         margin-bottom: 0.75rem;
-        border-left: 3px solid #F15A22;
+        border-left: 3px solid #16A34A;
     }
     
     .recent-activity-item .activity-time {
@@ -715,12 +715,12 @@
     }
     
     .recent-activity-list::-webkit-scrollbar-thumb {
-        background: linear-gradient(135deg, #F15A22 0%, #D14A15 100%);
+        background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
         border-radius: 3px;
     }
     
     .recent-activity-list::-webkit-scrollbar-thumb:hover {
-        background: linear-gradient(135deg, #0d47a1 0%, #F15A22 100%);
+        background: linear-gradient(135deg, #0d47a1 0%, #16A34A 100%);
     }
     
     /* Responsive improvements */
@@ -934,9 +934,9 @@
                     </div>
                     
                     <!-- Filter Section -->
-                    <div class="card mb-4" style="background: #FFEDD5; border: 2px solid #F15A22; border-radius: 12px;">
+                    <div class="card mb-4" style="background: #F0FDF4; border: 2px solid #16A34A; border-radius: 12px;">
                         <div class="card-body p-4">
-                            <h6 class="mb-3" style="color: #F15A22; font-weight: 700;">
+                            <h6 class="mb-3" style="color: #16A34A; font-weight: 700;">
                                 <i class="fas fa-filter mr-2"></i>Filter Transactions
                             </h6>
                             <form method="GET" action="{{ url()->current() }}" id="filterForm">
@@ -944,7 +944,7 @@
                                     <!-- Status Filter -->
                                     <div class="col-md-2 mb-3">
                                         <label class="form-label" style="font-weight: 600; color: #1F2937;">Status</label>
-                                        <select name="status_filter" class="form-control" style="border: 2px solid #F15A22;">
+                                        <select name="status_filter" class="form-control" style="border: 2px solid #16A34A;">
                                             <option value="">All Status</option>
                                             <option value="success" {{ request('status_filter') == 'success' ? 'selected' : '' }}>Success</option>
                                             <option value="pending" {{ request('status_filter') == 'pending' ? 'selected' : '' }}>Pending</option>
@@ -956,27 +956,27 @@
                                     <div class="col-md-2 mb-3">
                                         <label class="form-label" style="font-weight: 600; color: #1F2937;">User ID</label>
                                         <input type="text" name="userid" class="form-control" placeholder="Enter User ID" 
-                                               value="{{ request('userid') }}" style="border: 2px solid #F15A22;">
+                                               value="{{ request('userid') }}" style="border: 2px solid #16A34A;">
                                     </div>
                                     
                                     <!-- Name Filter -->
                                     <div class="col-md-2 mb-3">
                                         <label class="form-label" style="font-weight: 600; color: #1F2937;">Name</label>
                                         <input type="text" name="name_filter" class="form-control" placeholder="Enter Name" 
-                                               value="{{ request('name_filter') }}" style="border: 2px solid #F15A22;">
+                                               value="{{ request('name_filter') }}" style="border: 2px solid #16A34A;">
                                     </div>
                                     
                                     <!-- Reference/Order ID/Gateway TXN Filter -->
                                     <div class="col-md-2 mb-3">
                                         <label class="form-label" style="font-weight: 600; color: #1F2937;">Reference/Order ID</label>
                                         <input type="text" name="reference_filter" class="form-control" placeholder="Txn ID/Order ID/UTR" 
-                                               value="{{ request('reference_filter') }}" style="border: 2px solid #F15A22;">
+                                               value="{{ request('reference_filter') }}" style="border: 2px solid #16A34A;">
                                     </div>
                                     
                                     <!-- Payment Gateway Filter -->
                                     <div class="col-md-2 mb-3">
                                         <label class="form-label" style="font-weight: 600; color: #1F2937;">Gateway</label>
-                                        <select name="gateway_filter" class="form-control" style="border: 2px solid #F15A22;">
+                                        <select name="gateway_filter" class="form-control" style="border: 2px solid #16A34A;">
                                             <option value="">All Gateways</option>
                                             @if(isset($gateways))
                                                 @foreach($gateways as $gatewayId => $gatewayName)
@@ -992,18 +992,18 @@
                                     <div class="col-md-2 mb-3">
                                         <label class="form-label" style="font-weight: 600; color: #1F2937;">From Date</label>
                                         <input type="date" name="from_date" class="form-control" 
-                                               value="{{ request('from_date') }}" style="border: 2px solid #F15A22;">
+                                               value="{{ request('from_date') }}" style="border: 2px solid #16A34A;">
                                     </div>
                                     
                                     <div class="col-md-2 mb-3">
                                         <label class="form-label" style="font-weight: 600; color: #1F2937;">To Date</label>
                                         <input type="date" name="to_date" class="form-control" 
-                                               value="{{ request('to_date') }}" style="border: 2px solid #F15A22;">
+                                               value="{{ request('to_date') }}" style="border: 2px solid #16A34A;">
                                     </div>
                                     
                                     <!-- Action Buttons -->
                                     <div class="col-md-12 mb-2">
-                                        <button type="submit" class="btn btn-primary" style="background: #F15A22; border: none; padding: 0.5rem 2rem; font-weight: 600;">
+                                        <button type="submit" class="btn btn-primary" style="background: #16A34A; border: none; padding: 0.5rem 2rem; font-weight: 600;">
                                             <i class="fas fa-search mr-2"></i>Apply Filters
                                         </button>
                                         <a href="{{ url()->current() }}" class="btn btn-secondary" style="background: #6c757d; border: none; padding: 0.5rem 2rem; font-weight: 600; margin-left: 0.5rem;">
@@ -1024,13 +1024,13 @@
                     @if(isset($summaryTotals) && ($summaryTotals->success_amount > 0 || $summaryTotals->pending_amount > 0 || $summaryTotals->failed_amount > 0))
                     <div class="row mb-3">
                         <div class="col-md-12">
-                            <div style="background: #FFFFFF; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 15px rgba(241, 90, 34, 0.15); border: 1px solid rgba(241, 90, 34, 0.2);">
+                            <div style="background: #FFFFFF; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 15px rgba(22, 163, 74, 0.15); border: 1px solid rgba(22, 163, 74, 0.2);">
                                 <h6 style="color: #000000; font-weight: 700; margin-bottom: 1rem; font-size: 1.1rem;">📊 Filter Summary Totals</h6>
                                 <div class="row">
                                     <div class="col-md-4">
-                                        <div style="background: #FFFFFF; border-left: 4px solid #F15A22; padding: 1rem; border-radius: 6px;">
+                                        <div style="background: #FFFFFF; border-left: 4px solid #16A34A; padding: 1rem; border-radius: 6px;">
                                             <div style="font-size: 0.85rem; color: #6B7280; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem;">Success Amount</div>
-                                            <div style="font-size: 1.5rem; font-weight: 700; color: #F15A22;">
+                                            <div style="font-size: 1.5rem; font-weight: 700; color: #16A34A;">
                                                 ₹{{ number_format($summaryTotals->success_amount ?? 0, 2) }}
                                             </div>
                                             <div style="font-size: 0.75rem; color: #6B7280; margin-top: 0.25rem;">
@@ -1399,7 +1399,7 @@ function updateTrendsChart(chartType) {
                 {
                     label: 'Successful',
                     data: dailyData.map(item => item.successful),
-                    borderColor: '#D14A15',
+                    borderColor: '#15803D',
                     backgroundColor: 'rgba(46, 125, 50, 0.3)',
                     tension: 0.4,
                     fill: true,
@@ -1476,7 +1476,7 @@ function updateTrendsChart(chartType) {
                 label: 'Successful',
                 data: dailyData.map(item => item.successful),
                 backgroundColor: 'rgba(46, 125, 50, 0.9)',
-                borderColor: '#D14A15',
+                borderColor: '#15803D',
                 borderWidth: 2
             },
             {
@@ -1517,12 +1517,12 @@ function initStatusChart() {
                     analyticsData.status_distribution.failed
                 ],
                 backgroundColor: [
-                    '#FFEDD5',
+                    '#F0FDF4',
                     '#fff9c4',
                     '#ffcdd2'
                 ],
                 borderColor: [
-                    '#FFEDD5',
+                    '#F0FDF4',
                     '#fff176',
                     '#ef9a9a'
                 ],
@@ -1570,7 +1570,7 @@ function initHourlyChart() {
                     label: 'Amount (₹)',
                     data: hourlyData.map(item => item.amount),
                     backgroundColor: 'rgba(46, 125, 50, 0.9)',
-                    borderColor: '#D14A15',
+                    borderColor: '#15803D',
                     borderWidth: 2,
                     yAxisID: 'y1'
                 }
@@ -1625,8 +1625,8 @@ function initGatewayChart() {
                 label: 'Transaction Count',
                 data: gatewayData.map(item => item.count),
                 backgroundColor: [
-                    '#F15A22',
-                    '#F15A22',
+                    '#16A34A',
+                    '#16A34A',
                     '#ff9800',
                     '#9c27b0',
                     '#f44336',
@@ -1636,7 +1636,7 @@ function initGatewayChart() {
                 ],
                 borderColor: [
                     '#0d47a1',
-                    '#D14A15',
+                    '#15803D',
                     '#e65100',
                     '#6a1b9a',
                     '#c62828',
@@ -1687,8 +1687,6 @@ function setupTimeFilters() {
 
 // Update analytics based on selected time period
 function updateAnalyticsForPeriod(period) {
-    console.log('Filtering analytics for period:', period);
-    
     // Reload the page with the selected period parameter
     const url = new URL(window.location);
     url.searchParams.set('period', period);

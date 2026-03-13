@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 42" fill="none" role="img" aria-label="LinkPay">
+  <defs>
+    <linearGradient id="linkpayGrad" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <!-- Two interlocking chain link rings (overlapping) -->
+  <g fill="none" stroke="url(#linkpayGrad)" stroke-width="2" stroke-linecap="round">
+    <path d="M14 21a8 8 0 1 1 16 0 8 8 0 0 1-16 0z"/>
+    <path d="M26 21a8 8 0 1 1 16 0 8 8 0 0 1-16 0z"/>
+  </g>
+  <!-- LinkPay text -->
+  <text x="48" y="27" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="url(#linkpayGrad)" style="font-style: italic;">LinkPay</text>
+  <!-- Curved swoosh underline -->
+  <path d="M48 35 Q115 39 200 33" fill="none" stroke="url(#linkpayGrad)" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

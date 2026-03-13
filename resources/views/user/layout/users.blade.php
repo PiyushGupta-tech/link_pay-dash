@@ -52,8 +52,8 @@
             <div class="pt-4 mb-4">
                 <div class="side-nav__header flex items-center">
                     <a href="" class="intro-x flex items-center">
-                        <img alt="{{ setting('app_name') }}-logo" class="side-nav__header__logo" style="width:100%"
-                            src="/assets-home/images/logo/logo.png" />
+                        <img alt="{{ setting('app_name') }}-logo" class="side-nav__header__logo" style="max-width: 220px; max-height: 100px; width: 100%; height: auto; object-fit: contain;"
+                            src="/assets-home/images/logo/linkpay-logo-green.png" />
                     </a>
                     <a href="javascript:;"
                         class="side-nav__header__toggler hidden xl:block ml-auto text-white text-opacity-70 hover:text-opacity-100 transition-all duration-300 ease-in-out pr-5">

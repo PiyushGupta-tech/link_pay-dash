@@ -3,8 +3,8 @@
 <style>
     /* Light gradient theme */
     .card-header {
-        background: #FFEDD5;
-        color: #F15A22;
+        background: #F0FDF4;
+        color: #16A34A;
         border-bottom: none;
         padding: 1.5rem 2rem;
         border-radius: 10px 10px 0 0;
@@ -38,8 +38,8 @@
         background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
     }
     .status-card.success {
-        border-left-color: #F15A22;
-        background: linear-gradient(135deg, #FFEDD5 0%, #FFEDD5 100%);
+        border-left-color: #16A34A;
+        background: linear-gradient(135deg, #F0FDF4 0%, #F0FDF4 100%);
     }
     .status-card.failed {
         border-left-color: #f44336;
@@ -64,10 +64,10 @@
         color: #e65100;
     }
     .status-card.success .count {
-        color: #F15A22;
+        color: #16A34A;
     }
     .status-card.success .label {
-        color: #D14A15;
+        color: #15803D;
     }
     .status-card.failed .count {
         color: #f44336;
@@ -85,7 +85,7 @@
         margin-top: 1rem;
     }
     .table-header-section {
-        background: #FFEDD5;
+        background: #F0FDF4;
         padding: 1.5rem;
         border-bottom: 1px solid #e0e0e0;
     }
@@ -97,8 +97,8 @@
     }
     
     .table thead th {
-        background: #FFEDD5;
-        color: #F15A22;
+        background: #F0FDF4;
+        color: #16A34A;
         font-weight: 700;
         border: none;
         padding: 1.2rem 1rem;
@@ -130,11 +130,12 @@
         vertical-align: middle;
         transition: all 0.2s ease;
         text-align: center;
+        color: #1F2937 !important;
     }
     .table tbody td:first-child {
         text-align: center;
         font-weight: 700;
-        color: #F15A22;
+        color: #16A34A;
     }
     .table tbody td:nth-child(2),
     .table tbody td:nth-child(3) {
@@ -143,7 +144,7 @@
     .table tbody td:nth-child(4) {
         text-align: right;
         font-weight: 700;
-        color: #D14A15;
+        color: #15803D;
     }
     .table tbody td:nth-child(5),
     .table tbody td:nth-child(6),
@@ -203,7 +204,7 @@
         box-shadow: 0 4px 12px rgba(255, 152, 0, 0.4);
     }
     .status-badge.success {
-        background: linear-gradient(135deg, #F15A22 0%, #F15A22 100%);
+        background: linear-gradient(135deg, #16A34A 0%, #16A34A 100%);
         color: white;
         box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
     }
@@ -215,36 +216,36 @@
     
     /* Enhanced amount styling */
     .amount-credited {
-        background: linear-gradient(135deg, #FFEDD5 0%, #FFEDD5 100%);
+        background: linear-gradient(135deg, #F0FDF4 0%, #F0FDF4 100%);
         padding: 0.5rem 0.75rem;
         border-radius: 6px;
         font-weight: 700;
-        color: #D14A15;
-        border: 1px solid #FFEDD5;
+        color: #15803D;
+        border: 1px solid #F0FDF4;
         display: inline-block;
         min-width: 80px;
     }
     
     /* User info styling */
     .user-info {
-        background: linear-gradient(135deg, #FFEDD5 0%, #FFEDD5 100%);
+        background: linear-gradient(135deg, #F0FDF4 0%, #F0FDF4 100%);
         padding: 0.5rem 0.75rem;
         border-radius: 6px;
         font-weight: 600;
-        color: #F15A22;
-        border: 1px solid #FFEDD5;
+        color: #16A34A;
+        border: 1px solid #F0FDF4;
         display: inline-block;
         min-width: 100px;
     }
     
     /* Bank details styling */
     .bank-details {
-        background: linear-gradient(135deg, #FFEDD5 0%, #FFEDD5 100%);
+        background: linear-gradient(135deg, #F0FDF4 0%, #F0FDF4 100%);
         padding: 0.5rem 0.75rem;
         border-radius: 6px;
         font-weight: 600;
-        color: #F15A22;
-        border: 1px solid #FFEDD5;
+        color: #16A34A;
+        border: 1px solid #F0FDF4;
         display: inline-block;
         min-width: 100px;
     }
@@ -263,12 +264,12 @@
     
     /* Date styling */
     .date-time {
-        background: linear-gradient(135deg, #FFEDD5 0%, #FFEDD5 100%);
+        background: linear-gradient(135deg, #F0FDF4 0%, #F0FDF4 100%);
         padding: 0.5rem 0.75rem;
         border-radius: 6px;
         font-weight: 600;
-        color: #F15A22;
-        border: 1px solid #FFEDD5;
+        color: #16A34A;
+        border: 1px solid #F0FDF4;
         display: inline-block;
         min-width: 120px;
     }
@@ -299,20 +300,20 @@
         justify-content: center;
     }
     .page-link {
-        color: #F15A22;
-        border: 2px solid #F15A22;
+        color: #16A34A;
+        border: 2px solid #16A34A;
         margin: 0 0.2rem;
         border-radius: 6px;
         transition: all 0.3s ease;
     }
     .page-link:hover {
-        background: #FFEDD5;
-        color: #F15A22;
-        border-color: #F15A22;
+        background: #F0FDF4;
+        color: #16A34A;
+        border-color: #16A34A;
     }
     .page-item.active .page-link {
-        background: linear-gradient(135deg, #F15A22 0%, #D14A15 100%);
-        border-color: #F15A22;
+        background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+        border-color: #16A34A;
         color: white;
     }
     
@@ -353,7 +354,7 @@
     
     .time-filter-section h6 {
         margin: 0 0 1rem 0;
-        color: #F15A22;
+        color: #16A34A;
         font-weight: 700;
         font-size: 1.2rem;
     }
@@ -380,16 +381,16 @@
     }
     
     .time-filter-btn:hover {
-        background: #FFEDD5;
-        color: #F15A22;
-        border-color: #F15A22;
+        background: #F0FDF4;
+        color: #16A34A;
+        border-color: #16A34A;
         text-decoration: none;
     }
     
     .time-filter-btn.active {
-        background: linear-gradient(135deg, #F15A22 0%, #D14A15 100%);
+        background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
         color: white;
-        border-color: #F15A22;
+        border-color: #16A34A;
     }
     
     .overview-metrics {
@@ -422,11 +423,11 @@
         justify-content: center;
         font-size: 1.5rem;
         color: white;
-        background: linear-gradient(135deg, #F15A22 0%, #D14A15 100%);
+        background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
     }
     
     .metric-icon.success {
-        background: linear-gradient(135deg, #F15A22 0%, #F15A22 100%);
+        background: linear-gradient(135deg, #16A34A 0%, #16A34A 100%);
     }
     
     .metric-icon.amount {
@@ -479,7 +480,7 @@
     
     .chart-header h6 {
         margin: 0;
-        color: #F15A22;
+        color: #16A34A;
         font-weight: 700;
         font-size: 1.1rem;
     }
@@ -505,15 +506,15 @@
     }
     
     .chart-type-btn:hover {
-        background: #FFEDD5;
-        color: #F15A22;
-        border-color: #F15A22;
+        background: #F0FDF4;
+        color: #16A34A;
+        border-color: #16A34A;
     }
     
     .chart-type-btn.active {
-        background: linear-gradient(135deg, #F15A22 0%, #D14A15 100%);
+        background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
         color: white;
-        border-color: #F15A22;
+        border-color: #16A34A;
     }
     
     .chart-body {
@@ -537,12 +538,12 @@
     }
     
     .recent-activity-list::-webkit-scrollbar-thumb {
-        background: linear-gradient(135deg, #F15A22 0%, #D14A15 100%);
+        background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
         border-radius: 3px;
     }
     
     .recent-activity-list::-webkit-scrollbar-thumb:hover {
-        background: linear-gradient(135deg, #0d47a1 0%, #F15A22 100%);
+        background: linear-gradient(135deg, #0d47a1 0%, #16A34A 100%);
     }
     
     .activity-item {
@@ -575,13 +576,13 @@
     
     .activity-user {
         font-weight: 700;
-        color: #F15A22;
+        color: #16A34A;
         font-size: 0.9rem;
     }
     
     .activity-amount {
         font-weight: 700;
-        color: #D14A15;
+        color: #15803D;
         font-size: 0.9rem;
     }
     
@@ -595,9 +596,9 @@
     }
     
     .status-success {
-        background: linear-gradient(135deg, #FFEDD5 0%, #FFEDD5 100%);
-        color: #D14A15;
-        border: 1px solid #FFEDD5;
+        background: linear-gradient(135deg, #F0FDF4 0%, #F0FDF4 100%);
+        color: #15803D;
+        border: 1px solid #F0FDF4;
     }
     
     .status-pending {
@@ -1265,12 +1266,12 @@
                         analyticsData.status_distribution.failed
                     ],
                     backgroundColor: [
-                        '#FFEDD5',
+                        '#F0FDF4',
                         '#fff9c4',
                         '#ffcdd2'
                     ],
                     borderColor: [
-                        '#FFEDD5',
+                        '#F0FDF4',
                         '#fff176',
                         '#ef9a9a'
                     ],

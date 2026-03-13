@@ -40,16 +40,47 @@
 @endsection
 
 @section('content')
-<div class="container-fluid"> {{-- Use container-fluid for full width, or container for fixed width --}}
+<div class="page-content container-fluid">
+    <h5 class="page-title">{{ $title }}</h5>
     <div class="row">
         <div class="col-sm-12">
-            <div class="box"> {{-- Replaced .card with .box to match new layout styles --}}
-                <div class="card-header">
-                    <h5>{{$title}}</h5>
-                </div>
-                <div class="card-body"> {{-- Replaced .card-block with .card-body for Bootstrap 4 consistency --}}
-                    <div class="table-responsive"> {{-- Removed scroll-container class, let Bootstrap handle responsiveness --}}
-                        <table class="table table-striped table-hover dataTable" id="transactionTable"> {{-- Added dataTable class for JS targeting --}}
+            <div class="pro-card card">
+                <div class="card-header">{{ $title }}</div>
+                <div class="card-body">
+                    {{-- Filters --}}
+                    <form method="get" action="{{ url('/user/add-fund-history') }}" class="filter-bar form-inline flex-wrap align-items-end">
+                        <div class="form-group mr-3 mb-2">
+                            <label class="mr-2">From date</label>
+                            <input type="date" name="from_date" class="form-control form-control-sm" value="{{ $from_date ?? '' }}">
+                        </div>
+                        <div class="form-group mr-3 mb-2">
+                            <label class="mr-2">To date</label>
+                            <input type="date" name="to_date" class="form-control form-control-sm" value="{{ $to_date ?? '' }}">
+                        </div>
+                        <div class="form-group mr-3 mb-2">
+                            <label class="mr-2">Type</label>
+                            <select name="category_filter" class="form-control form-control-sm">
+                                <option value="">All</option>
+                                <option value="add_fund" {{ ($category_filter ?? '') === 'add_fund' ? 'selected' : '' }}>Add Fund</option>
+                                <option value="admin_deduction" {{ ($category_filter ?? '') === 'admin_deduction' ? 'selected' : '' }}>Admin Deduction</option>
+                            </select>
+                        </div>
+                        <div class="form-group mr-3 mb-2">
+                            <label class="mr-2">Status</label>
+                            <select name="status_filter" class="form-control form-control-sm">
+                                <option value="">All</option>
+                                <option value="success" {{ ($status_filter ?? '') === 'success' ? 'selected' : '' }}>Success</option>
+                                <option value="pending" {{ ($status_filter ?? '') === 'pending' ? 'selected' : '' }}>Pending</option>
+                                <option value="failed" {{ ($status_filter ?? '') === 'failed' ? 'selected' : '' }}>Failed</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-2">
+                            <button type="submit" class="btn btn-sm btn-success mr-2">Apply</button>
+                            <a href="{{ url('/user/add-fund-history') }}" class="btn btn-sm btn-outline-secondary">Clear</a>
+                        </div>
+                    </form>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover pro-table dataTable" id="transactionTable">
                             <thead>
                                 <tr>
                                     <th>#</th>

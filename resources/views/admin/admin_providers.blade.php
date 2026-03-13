@@ -4,7 +4,7 @@
     .provider-form-card {
         background: var(--white);
         border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(241, 90, 34, 0.15);
+        box-shadow: 0 4px 12px rgba(22, 163, 74, 0.15);
         border: 2px solid var(--primary-orange);
     }
     .provider-form-card .card-header {
@@ -19,14 +19,14 @@
         margin-bottom: 0.5rem;
     }
     .provider-form-card .form-control {
-        border: 2px solid rgba(241, 90, 34, 0.2);
+        border: 2px solid rgba(22, 163, 74, 0.2);
         border-radius: 8px;
         padding: 0.75rem;
         color: var(--text-dark);
     }
     .provider-form-card .form-control:focus {
         border-color: var(--primary-orange);
-        box-shadow: 0 0 0 0.2rem rgba(241, 90, 34, 0.15);
+        box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.15);
     }
     .btn-save-provider {
         background: linear-gradient(135deg, #10B981, #059669);
@@ -55,11 +55,11 @@
     }
     .btn-view-providers:hover {
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(241, 90, 34, 0.4);
+        box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4);
         color: white !important;
     }
     .info-box {
-        background: rgba(241, 90, 34, 0.08);
+        background: rgba(22, 163, 74, 0.08);
         border-left: 4px solid var(--primary-orange);
         padding: 1rem;
         border-radius: 8px;
@@ -68,11 +68,11 @@
     .providers-list-card {
         background: var(--white);
         border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(241, 90, 34, 0.15);
+        box-shadow: 0 4px 12px rgba(22, 163, 74, 0.15);
         margin-top: 2rem;
     }
     .provider-item {
-        border: 2px solid rgba(241, 90, 34, 0.2);
+        border: 2px solid rgba(22, 163, 74, 0.2);
         border-radius: 8px;
         padding: 1rem;
         margin-bottom: 1rem;
@@ -80,7 +80,7 @@
     }
     .provider-item:hover {
         border-color: var(--primary-orange);
-        box-shadow: 0 4px 12px rgba(241, 90, 34, 0.2);
+        box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
     }
 </style>
 @endsection
@@ -240,7 +240,7 @@
                         <div id="providersList">
                             <!-- Providers will load here -->
                             <div class="text-center" style="padding: 3rem;">
-                                <i data-lucide="inbox" style="width: 64px; height: 64px; color: rgba(241, 90, 34, 0.3); margin-bottom: 1rem;"></i>
+                                <i data-lucide="inbox" style="width: 64px; height: 64px; color: rgba(22, 163, 74, 0.3); margin-bottom: 1rem;"></i>
                                 <p style="color: var(--text-light); font-size: 1.1rem;">Loading providers...</p>
                             </div>
                         </div>
@@ -321,7 +321,7 @@
                 } else {
                     providersList.innerHTML = `
                         <div class="text-center" style="padding: 3rem;">
-                            <i data-lucide="inbox" style="width: 64px; height: 64px; color: rgba(241, 90, 34, 0.3); margin-bottom: 1rem;"></i>
+                            <i data-lucide="inbox" style="width: 64px; height: 64px; color: rgba(22, 163, 74, 0.3); margin-bottom: 1rem;"></i>
                             <p style="color: var(--text-light); font-size: 1.1rem;">No providers added yet</p>
                             <p style="color: var(--text-light); font-size: 0.9rem;">Add your first provider using the form above!</p>
                         </div>
@@ -397,7 +397,7 @@
                     icon: 'error',
                     title: '❌ Error!',
                     text: data.message || 'Failed to save provider',
-                    confirmButtonColor: '#F15A22'
+                    confirmButtonColor: '#16A34A'
                 });
             }
         })
@@ -406,7 +406,7 @@
                 icon: 'error',
                 title: '❌ Error!',
                 text: 'Network error: ' + error.message,
-                confirmButtonColor: '#F15A22'
+                confirmButtonColor: '#16A34A'
             });
         });
     });

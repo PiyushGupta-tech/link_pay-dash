@@ -14,6 +14,10 @@ return new class extends Migration
      */
     public function up()
     {
+        // MySQL-specific UPDATE syntax with backticks; skip on SQLite for local dev
+        if (\Illuminate\Support\Facades\DB::getDriverName() === 'sqlite') {
+            return;
+        }
         // List of tables that contain userid column
         $tables = [
             'users',
@@ -61,6 +65,9 @@ return new class extends Migration
      */
     public function down()
     {
+        if (\Illuminate\Support\Facades\DB::getDriverName() === 'sqlite') {
+            return;
+        }
         // List of tables that contain userid column
         $tables = [
             'users',

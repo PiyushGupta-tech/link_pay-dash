@@ -36,7 +36,7 @@
     <link rel="stylesheet" href="/admin_assets/css/demo1/style.css">
     <!-- End layout styles -->
 
-    <link rel="shortcut icon" href="/assets-home/images/logo/logo.jpeg" />
+    <link rel="shortcut icon" href="/assets-home/images/logo/linkpay-logo-green.png" type="image/png" />
     @yield('css')
 </head>
 

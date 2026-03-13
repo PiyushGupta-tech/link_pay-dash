@@ -5,18 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <meta name="description" content="{{ setting('app_name') }} - Your Modern Payment Gateway">
+    @php $appName = setting('app_name') ?? config('app.name'); @endphp
+    <meta name="description" content="{{ $appName }} - Your Modern Payment Gateway">
     <meta name="keywords" content="payment gateway, merchant panel, online payments, digital payments">
 
-    <title>{{ setting('app_name') }} - Login</title>
+    <title>{{ $appName }} - Login</title>
 
-    <link rel="icon" type="image/jpeg" href="{{ url('assets-home/images/logo/logo.jpeg') }}">
+    <link rel="icon" type="image/png" href="{{ url('assets-home/images/logo/linkpay-logo-green.png') }}">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
@@ -26,8 +26,8 @@
 
     <style>
         :root {
-            --primary-razorpay-blue: #3361E9; /* Dominant blue for actions */
-            --light-blue-bg: #EAF0FF; /* Very light blue for background if needed */
+            --primary-razorpay-blue: #16A34A; /* LinkPay green - matches logo */
+            --light-blue-bg: #F0FDF4; /* Light green for background */
             --text-color-dark: #2F363F; /* Dark text for headings */
             --text-color-medium: #4A5568; /* Medium text for body */
             --text-color-light: #718096; /* Lighter text for small info */
@@ -51,7 +51,7 @@
             overflow: hidden; /* Prevent scrollbar from background image */
         }
 
-        /* Full-screen background image for the entire page body */
+        /* Full-screen background - gradient fallback */
         body::before {
             content: '';
             position: absolute;
@@ -59,11 +59,10 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: url('https://accounts.razorpay.com/static/auth/images/auth-bg-img.png'); /* Replace with your desired image URL */
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #1e3a5f 100%);
             background-size: cover;
             background-position: center;
-            filter: grayscale(10%) brightness(80%); /* Subtle filter to make text pop */
-            z-index: -1; /* Place behind content */
+            z-index: -1;
         }
 
 
@@ -80,21 +79,66 @@
 
         .auth-image-side {
             flex: 1;
+            min-width: 0;
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            padding: 2rem;
+            padding: 2rem 2.5rem;
             position: relative;
-            background: transparent; /* Background is now on the body */
-            color: white; /* Text color for the left side */
-            text-align: left; /* Align text left as per Razorpay */
-            flex-direction: column; /* Stack logo and text */
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #1a365d 100%);
+            /* Background image: replace with local path e.g. url('/assets-home/images/auth-bg.jpg') */
+            background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=85'), linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #1a365d 100%);
+            background-size: cover, cover;
+            background-position: center, center;
+            background-repeat: no-repeat, no-repeat;
+            color: white;
+            text-align: left;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .auth-image-side::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+        .auth-image-side::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, rgba(30, 58, 95, 0.78) 0%, rgba(26, 54, 93, 0.72) 50%, rgba(45, 90, 135, 0.68) 100%);
+            z-index: 0;
+        }
+        .auth-image-side .auth-hero-visual {
+            position: absolute;
+            right: 4%;
+            bottom: 6%;
+            width: 38%;
+            max-width: 260px;
+            z-index: 1;
+            opacity: 0.97;
+        }
+        .auth-image-side .auth-hero-visual img,
+        .auth-image-side .auth-hero-visual .hero-dashboard-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .auth-image-side .auth-hero-visual .hero-dashboard-svg {
+            border-radius: 14px;
+            filter: drop-shadow(0 25px 50px -12px rgba(0, 0, 0, 0.4));
+        }
+        .auth-image-side .auth-image-content {
+            position: relative;
+            z-index: 2;
         }
 
         .auth-image-side .auth-image-content {
             z-index: 2;
             padding: 0 2rem; /* Inner padding */
-            max-width: 400px; /* Control width of content */
+            max-width: 380px; /* Control width of content */
+            margin-right: auto; /* Keep text left; hero visual stays right */
         }
 
         .auth-image-side .auth-image-content img {
@@ -102,7 +146,6 @@
             margin-bottom: 2.5rem;
             filter: brightness(0) invert(1); /* Keep white for dark background */
         }
-
         .auth-image-side .auth-image-content h2 {
             font-size: 2.5rem; /* Larger heading */
             font-weight: 700;
@@ -149,8 +192,16 @@
             margin-bottom: 1.5rem;
         }
         .auth-form-side .form-header-logo img {
-            max-width: 80%; /* Small logo at the top of the form */
+            max-width: 220px;
+            max-height: 100px;
+            width: auto;
             height: auto;
+            object-fit: contain;
+            background: transparent;
+        }
+        .auth-form-side .form-header-logo img.linkpay-logo-img {
+            max-width: 220px;
+            max-height: 100px;
         }
         .auth-form-side .form-header-logo + h5 { /* Adjust heading right after logo */
             margin-top: 1rem;
@@ -331,17 +382,47 @@
                 margin-bottom: 1rem !important;
             }
         }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .auth-container {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        .auth-form-side {
+            animation: fadeInUp 0.5s ease-out 0.15s both;
+        }
+        .btn-primary {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+        .form-control:focus {
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
     </style>
     @yield('css')
 </head>
 
-<body style="background: url('/assets/images/razorpay-bg-visual-1.3x.jpeg');background-position: top;">
+<body>
     <div class="auth-container">
+        <div class="auth-image-side">
+            <div class="auth-image-content">
+                <h2>{{ $appName }}</h2>
+                <p style="font-size: 1.1rem; margin-top: 0.5rem; opacity: 0.95;">Secure payments, simplified.</p>
+                <ul class="feature-list">
+                    <li>Fast &amp; secure transactions</li>
+                    <li>Easy dashboard &amp; reports</li>
+                    <li>24/7 support</li>
+                </ul>
+            </div>
+        </div>
         <div class="auth-form-side">
             <div class="form-header-logo">
-                <img src="/assets-home/images/logo/logo.jpeg" alt="{{ setting('app_name') }} Logo" />
+                <img src="{{ asset('assets-home/images/logo/linkpay-logo-green.png') }}" alt="{{ $appName }}" class="linkpay-logo-img">
             </div>
-            <h5 class="auth-heading">Welcome to {{ setting('app_name') }}</h5>
+            <h5 class="auth-heading">Welcome to {{ $appName }}</h5>
             <p class="auth-subheading">Get started with your email or phone number</p>
             @yield('content')
         </div>
@@ -350,16 +431,12 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.3/jquery.min.js"
         integrity="sha512-STof4xm1wgkfm7heWqFJVn58Hm3EtS31XFaagaa8VMReCXAkQnJZ+jEy8PCC/iT18dFy95WcExNHFTqLyp72eQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-FxH8tP3Kj9/QfL1Z1H9g2L8t4WdKjJ6U1Q2p4Z5g5L5z5q5V5v5z5W5" crossorigin="anonymous"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.1/dist/sweetalert2.min.js"></script>
-
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"
         integrity="sha512-rstIgDs0xPgmG6RX1Aba4KV5cWJbAMcvRCVmglpam9SoHZiUCyQVDdH2LPlxoHtrv17XWblE/V/PP+Tr04hbtA=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    
     <script src="/admin_assets/js/main.js"></script>
     <script src="/admin_assets/js/sweet-alert.js"></script>
 

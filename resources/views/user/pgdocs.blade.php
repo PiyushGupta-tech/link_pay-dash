@@ -123,14 +123,14 @@
 @section('content')
 <div class="container-fluid api-docs-container" style="background: var(--cream); padding: 2rem; min-height: 100vh;">
     <div class="box p-4">
-        <h1>dhankubera API Documentation</h1>
-        <p>Welcome to the dhankubera API documentation. This guide provides details on integrating with our payment gateway for PayIn, PayOut, Card Payments, and Wallet operations.</p>
+        <h1>LinkPay API Documentation</h1>
+        <p>Welcome to the LinkPay API documentation. This guide provides details on integrating with our payment gateway for PayIn, PayOut, Card Payments, and Wallet operations.</p>
 
         <h2>General Information</h2>
         <ul>
             <li>All API requests should be sent as <strong>JSON</strong> in the request body.</li>
             <li>All responses will be in <strong>JSON</strong> format.</li>
-            <li><strong>Base URL:</strong> <code>https://merchant.dhankubera.com/api/</code></li>
+            <li><strong>Base URL:</strong> <code>https://merchant.linkpay.com/api/</code></li>
             <li><strong>Authentication:</strong> All requests require your <code>token</code> and <code>userid</code></li>
         </ul>
     </div>
@@ -144,7 +144,7 @@
         <p>Initiate a payment request from a customer.</p>
         
         <h4>Endpoint:</h4>
-        <pre><code>POST https://merchant.dhankubera.com/api/pg/urbanpay/initiate</code></pre>
+        <pre><code>POST https://merchant.linkpay.com/api/pg/urbanpay/initiate</code></pre>
 
         <table>
             <thead>
@@ -214,7 +214,7 @@
     "amount": "100",
     "mobile": "9112345322",
     "name": "Adarsh",
-    "orderid": "dhankuberaPayin00001234",
+    "orderid": "linkpayPayin00001234",
     "callback_url": "https://YOURDOMAIN.COM/payin/callback"
 }</code></pre>
 
@@ -225,7 +225,7 @@
     "amount": "100",
     "mobile": "9112345322",
     "name": "Adarsh",
-    "orderid": "dhankuberaPayin00001234",
+    "orderid": "linkpayPayin00001234",
     "callback_url": "https://YOURDOMAIN.COM/payin/callback",
     "qr_required": true
 }</code></pre>
@@ -234,7 +234,7 @@
         <pre><code>{
     "status": true,
     "message": "Payment initiated successfully",
-    "url": "https://payments.dhankubera.in/pay/ABC123",
+    "url": "https://payments.linkpay.in/pay/ABC123",
     "short_link": "https://pay.short/XYZ",
     "amount": "100",
     "tax": 1.77
@@ -244,7 +244,7 @@
         <pre><code>{
     "status": true,
     "message": "Payment initiated successfully",
-    "url": "https://payments.dhankubera.in/pay/ABC123",
+    "url": "https://payments.linkpay.in/pay/ABC123",
     "short_link": "https://pay.short/XYZ",
     "qr_code": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg...",
     "qr_available": true,
@@ -261,12 +261,12 @@
 }</code></pre>
 
         <h3>1.2 PayIn Callback</h3>
-        <p>dhankubera will send payment status updates to your <code>callback_url</code> after processing.</p>
+        <p>LinkPay will send payment status updates to your <code>callback_url</code> after processing.</p>
 
         <h4>Callback Payload:</h4>
         <pre><code>{
     "status": "success",
-    "client_txn_id": "dhankuberaPayin00001234",
+    "client_txn_id": "linkpayPayin00001234",
     "utr": "409196790567",
     "amount": "100.00"
 }</code></pre>
@@ -310,7 +310,7 @@
 
         <h4>How to Display QR Code:</h4>
         <pre><code>// JavaScript Example
-const response = await fetch('https://merchant.dhankubera.com/api/pg/urbanpay/initiate', {
+const response = await fetch('https://merchant.linkpay.com/api/pg/urbanpay/initiate', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -344,7 +344,7 @@ if (data.status && data.qr_code) {
         <p>Check the current status of a PayIn transaction.</p>
 
         <h4>Endpoint:</h4>
-        <pre><code>POST https://merchant.dhankubera.com/api/pg/urbanpay/checkstatus</code></pre>
+        <pre><code>POST https://merchant.linkpay.com/api/pg/urbanpay/checkstatus</code></pre>
 
         <table>
             <thead>
@@ -401,7 +401,7 @@ if (data.status && data.qr_code) {
         <p>Initiate a payout request to send funds to a beneficiary.</p>
         
         <h4>Endpoint:</h4>
-        <pre><code>POST https://merchant.dhankubera.com/api/payout/initiate</code></pre>
+        <pre><code>POST https://merchant.linkpay.com/api/payout/initiate</code></pre>
 
         <table>
             <thead>
@@ -494,7 +494,7 @@ if (data.status && data.qr_code) {
         <p class="important-note"><strong>Important:</strong> Contact support to whitelist your IP addresses for payout initiation.</p>
 
         <h3>2.2 PayOut Callback</h3>
-        <p>dhankubera will send payout status updates to your configured callback URL.</p>
+        <p>LinkPay will send payout status updates to your configured callback URL.</p>
 
         <h4>Callback Payload:</h4>
         <pre><code>{
@@ -526,7 +526,7 @@ if (data.status && data.qr_code) {
                 <tr>
                     <td><code>transaction_id</code></td>
                     <td>String</td>
-                    <td>Transaction ID generated by dhankubera.</td>
+                    <td>Transaction ID generated by LinkPay.</td>
                 </tr>
                 <tr>
                     <td><code>utr</code></td>
@@ -540,7 +540,7 @@ if (data.status && data.qr_code) {
         <p>Check the current status of a PayOut transaction.</p>
 
         <h4>Endpoint:</h4>
-        <pre><code>POST https://merchant.dhankubera.com/api/payout/checkstatus</code></pre>
+        <pre><code>POST https://merchant.linkpay.com/api/payout/checkstatus</code></pre>
 
         <table>
             <thead>
@@ -596,7 +596,7 @@ if (data.status && data.qr_code) {
         <p>Retrieve your current wallet balances.</p>
         
         <h4>Endpoint:</h4>
-        <pre><code>POST https://merchant.dhankubera.com/api/wallet</code></pre>
+        <pre><code>POST https://merchant.linkpay.com/api/wallet</code></pre>
 
         <table>
             <thead>
@@ -656,7 +656,7 @@ if (data.status && data.qr_code) {
         <p>Process card payments (Credit Card, Debit Card) from customers.</p>
         
         <h4>Endpoint:</h4>
-        <pre><code>POST https://merchant.dhankubera.com/api/card/initiate</code></pre>
+        <pre><code>POST https://merchant.linkpay.com/api/card/initiate</code></pre>
 
         <table>
             <thead>
@@ -836,7 +836,7 @@ if (data.status && data.qr_code) {
         <pre><code>{
     "status": "redirect",
     "transaction_id": 12345,
-    "redirect_link": "https://secure.dhankubera.com/3ds/authenticate",
+    "redirect_link": "https://secure.linkpay.com/3ds/authenticate",
     "message": "3D Secure authentication required"
 }</code></pre>
 
@@ -881,7 +881,7 @@ if (data.status && data.qr_code) {
                 <tr>
                     <td><code>transaction_id</code></td>
                     <td>Number</td>
-                    <td>dhankubera transaction ID.</td>
+                    <td>LinkPay transaction ID.</td>
                 </tr>
                 <tr>
                     <td><code>reference</code></td>
@@ -974,14 +974,14 @@ if (data.status && data.qr_code) {
         
         <h3>Getting Started</h3>
         <ul>
-            <li>📧 <strong>Email:</strong> support@dhankubera.com</li>
-            <li>🌐 <strong>Website:</strong> https://merchant.dhankubera.com</li>
+            <li>📧 <strong>Email:</strong> support@linkpay.com</li>
+            <li>🌐 <strong>Website:</strong> https://merchant.linkpay.com</li>
             <li>💬 <strong>Live Chat:</strong> Available in merchant dashboard</li>
         </ul>
 
         <h3>Activation Steps</h3>
         <ol>
-            <li>Contact dhankubera support to activate payment services</li>
+            <li>Contact LinkPay support to activate payment services</li>
             <li>Receive your <code>userid</code> and <code>token</code> credentials</li>
             <li>Test integration using test cards/accounts</li>
             <li>Go live after successful testing</li>

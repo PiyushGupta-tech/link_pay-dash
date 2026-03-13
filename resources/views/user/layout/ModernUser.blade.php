@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Welcome to {{ setting('app_name') }}, Introducing a new technology of making money. It is US based program, which is latest, fully automated and highly secure with latest technology." />
     <title>{{ setting('app_name') }} - Member Panel</title>
-    <meta property="og:image" content="{{ url('assets-home/images/logo/logo.jpeg') }}" />
+    <meta property="og:image" content="{{ url('assets-home/images/logo/linkpay-logo-green.png') }}" />
     <meta property="og:site_name" content="{{ setting('app_name') }}" />
-    <link rel="icon" type="image/jpeg" href="{{ url('assets-home/images/logo/logo.jpeg') }}">
+    <link rel="icon" type="image/png" href="{{ url('assets-home/images/logo/linkpay-logo-green.png') }}">
     
     <!-- Modern CSS Framework -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -100,7 +100,7 @@
             <div class="p-4">
                 <!-- Logo -->
                 <div class="d-flex align-items-center mb-4">
-                    <img src="{{ url('assets-home/images/logo/logo.jpeg') }}" alt="Logo" class="me-3" style="width: 40px; height: 40px; border-radius: 8px;">
+                    <img src="{{ url('assets-home/images/logo/linkpay-logo-green.png') }}" alt="Logo" class="me-3" style="width: 48px; height: 48px; object-fit: contain; border-radius: 8px;">
                     <div class="sidebar-brand-text">
                         <h5 class="mb-0 text-white">{{ setting('app_name') }}</h5>
                         <small class="text-gray-300">Member Panel</small>
@@ -234,7 +234,7 @@
                         <!-- User Profile Dropdown -->
                         <div class="dropdown">
                             <button class="btn btn-outline-secondary dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown">
-                                <img src="{{ url('assets-home/images/logo/logo.jpeg') }}" alt="Profile" class="rounded-circle me-2" style="width: 32px; height: 32px;">
+                                <img src="{{ url('assets-home/images/logo/linkpay-logo-green.png') }}" alt="Profile" class="rounded-circle me-2" style="width: 40px; height: 40px; object-fit: contain;">
                                 <span>{{ user('name') ?? 'User' }}</span>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end">

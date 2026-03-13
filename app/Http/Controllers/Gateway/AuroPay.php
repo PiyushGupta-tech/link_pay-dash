@@ -79,7 +79,7 @@ class AuroPay extends Controller
             $customer = [
                 'firstName' => $firstName,
                 'lastName' => $lastName,
-                'email' => $pr->email ?? 'customer@dhankubera.com',
+                'email' => $pr->email ?? 'customer@linkpay.com',
                 'phone' => $pr->mobile ?? '9999999999',
             ];
             

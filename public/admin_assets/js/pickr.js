@@ -4,8 +4,8 @@
 $(function() {
   'use strict';
 
-  // Simple example, see optional options for more configuration.
-  // Pickr1
+  // Only create Pickr when target element exists (avoid "Cannot read properties of null" on pages without color pickers)
+  if (document.getElementById('pickr_1')) {
   const pickr1 = Pickr.create({
     el: '#pickr_1',
     theme: 'classic', // or 'monolith', or 'nano',
@@ -48,9 +48,9 @@ $(function() {
       }
     }
   });
+  }
 
-
-  // Pickr2
+  if (document.getElementById('pickr_2')) {
   const pickr2 = Pickr.create({
     el: '#pickr_2',
     theme: 'classic',
@@ -75,9 +75,9 @@ $(function() {
       }
     }
   });
+  }
 
-
-  // Pickr3
+  if (document.getElementById('pickr_3')) {
   const pickr3 = Pickr.create({
     el: '#pickr_3',
     theme: 'classic',
@@ -95,5 +95,6 @@ $(function() {
       }
     }
   });
+  }
 
 });

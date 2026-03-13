@@ -3,23 +3,35 @@
 @section('css')
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
-    /* Enhanced Dashboard Styles - Orange & Cream Theme */
-    :root {
-        --primary-orange: #F15A22;
-        --dark-orange: #D14A15;
-        --light-orange: #FFEDD5;
+    /* Dashboard - Professional light theme */
+    .page-content {
+        --primary-500: #16A34A;
+        --primary-600: #15803D;
+        --primary-700: #166534;
+        --primary-100: #DCFCE7;
+        --primary-orange: #16A34A;
         --white: #FFFFFF;
-        --cream: #FFEDD5;
+        --cream: #F0FDF4;
         --text-dark: #1F2937;
         --text-light: #6B7280;
-        --border-color: rgba(241, 90, 34, 0.2);
-        --card-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        --border-color: rgba(22, 163, 74, 0.2);
+        --card-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 4px 14px rgba(22, 163, 74, 0.06);
     }
     
     .page-content {
-        background: var(--cream);
-        padding: 1.5rem !important;
+        background: #F7FBF8;
+        padding: 1.75rem !important;
+        min-height: 100vh;
+        position: relative;
     }
+    .page-content::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; height: 280px;
+        background: linear-gradient(180deg, rgba(22, 163, 74, 0.06) 0%, transparent 100%);
+        pointer-events: none;
+    }
+    .page-content > * { position: relative; z-index: 1; }
     
     /* Stats Cards */
     .stats-grid {
@@ -31,24 +43,24 @@
     
     .stat-card {
         background: var(--white);
-        border-radius: 12px;
+        border-radius: 14px;
         padding: 1.25rem;
         box-shadow: var(--card-shadow);
         transition: all 0.3s ease;
-        border-left: 4px solid var(--primary-orange);
-        border: 1px solid var(--border-color);
+        border-left: 4px solid var(--primary-500);
+        border: 1px solid rgba(22, 163, 74, 0.15);
     }
     
     .stat-card:hover {
         transform: translateY(-3px);
-        box-shadow: 0 6px 16px rgba(241, 90, 34, 0.3);
-        border-color: var(--primary-orange);
+        box-shadow: 0 12px 28px rgba(22, 163, 74, 0.2);
+        border-color: rgba(22, 163, 74, 0.4);
     }
     
-    .stat-card.success { border-left-color: var(--primary-orange); }
-    .stat-card.danger { border-left-color: #DC2626; }
+    .stat-card.success { border-left-color: #10B981; }
+    .stat-card.danger { border-left-color: #EF4444; }
     .stat-card.warning { border-left-color: #F59E0B; }
-    .stat-card.info { border-left-color: var(--primary-orange); }
+    .stat-card.info { border-left-color: var(--primary-500); }
     
     .stat-icon {
         width: 48px;
@@ -58,13 +70,13 @@
         align-items: center;
         justify-content: center;
         margin-bottom: 0.75rem;
-        background: rgba(241, 90, 34, 0.1);
-        border: 2px solid var(--primary-orange);
+        background: rgba(22, 163, 74, 0.1);
+        border: 2px solid var(--primary-500);
     }
     
-    .stat-card.success .stat-icon { background: rgba(241, 90, 34, 0.1); border-color: var(--primary-orange); }
-    .stat-card.danger .stat-icon { background: rgba(220, 38, 38, 0.1); border-color: #DC2626; }
-    .stat-card.warning .stat-icon { background: rgba(245, 158, 11, 0.1); border-color: #F59E0B; }
+    .stat-card.success .stat-icon { background: rgba(16, 185, 129, 0.12); border-color: #10B981; }
+    .stat-card.danger .stat-icon { background: rgba(239, 68, 68, 0.12); border-color: #EF4444; }
+    .stat-card.warning .stat-icon { background: rgba(245, 158, 11, 0.12); border-color: #F59E0B; }
     
     .stat-label {
         font-size: 0.875rem;
@@ -82,18 +94,11 @@
     
     .stat-change {
         font-size: 0.75rem;
-        color: var(--primary-orange);
+        color: var(--primary-500);
     }
     
-    /* Chart Section */
-    .chart-section {
-        background: var(--white);
-        border-radius: 12px;
-        padding: 1.5rem;
-        box-shadow: var(--card-shadow);
-        margin-bottom: 1.5rem;
-        border: 1px solid var(--border-color);
-    }
+    /* Chart Section - White cards */
+    .chart-section .card-body { padding: 1.5rem !important; }
     
     .chart-header {
         display: flex;
@@ -101,7 +106,7 @@
         align-items: center;
         margin-bottom: 1.5rem;
         padding-bottom: 1rem;
-        border-bottom: 2px solid var(--primary-orange);
+        border-bottom: 2px solid var(--primary-500);
     }
     
     .chart-title {
@@ -116,23 +121,7 @@
     }
     
     /* Wallet Section */
-    .wallet-card {
-        background: var(--white);
-        color: var(--text-dark);
-        border-radius: 16px;
-        padding: 2rem;
-        box-shadow: 0 10px 30px rgba(241, 90, 34, 0.15);
-        margin-bottom: 1.5rem;
-        border: 2px solid var(--primary-orange);
-    }
-    
-    .wallet-title {
-        font-size: 1rem;
-        color: var(--primary-orange);
-        margin-bottom: 1.5rem;
-        font-weight: 700;
-    }
-    
+    .wallet-card .card-body { padding: 1.5rem 1.5rem !important; }
     .wallet-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -154,10 +143,10 @@
     /* Transaction Table */
     .transactions-card {
         background: var(--white);
-        border-radius: 12px;
+        border-radius: 14px;
         padding: 1.5rem;
         box-shadow: var(--card-shadow);
-        border: 1px solid var(--border-color);
+        border: 1px solid rgba(22, 163, 74, 0.15);
     }
     
     .transactions-card h5 {
@@ -170,8 +159,8 @@
     }
     
     .table-modern thead th {
-        background: var(--cream);
-        color: var(--primary-orange);
+        background: var(--primary-100);
+        color: var(--primary-700);
         font-weight: 700;
         padding: 0.75rem;
         border: none;
@@ -187,9 +176,19 @@
         color: var(--text-dark);
     }
     
-    .badge-success { background: var(--primary-orange); color: white; }
-    .badge-danger { background: #DC2626; color: white; }
-    .badge-warning { background: #F59E0B; color: white; }
+    .badge-success { background: var(--primary-500); color: white; }
+    .badge-danger { background: #EF4444; color: white; }
+    .badge-warning { background: #F59E0B; color: #1F2937; }
+    
+    .page-content .btn-primary {
+        background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+        border: none;
+        box-shadow: 0 2px 10px rgba(22, 163, 74, 0.35);
+    }
+    .page-content .btn-primary:hover {
+        background: linear-gradient(135deg, #15803D 0%, #166534 100%);
+        box-shadow: 0 4px 16px rgba(22, 163, 74, 0.4);
+    }
     
     @media (max-width: 768px) {
         .stats-grid {
@@ -207,66 +206,68 @@
 
     <!-- Welcome Message -->
     @if (setting('welcome') != '')
-    <div class="alert alert-info mb-4" style="background: var(--white); border: 2px solid var(--primary-orange); color: var(--text-dark);">
-        <i data-lucide="megaphone" style="width:20px; height:20px; color: var(--primary-orange);"></i>
+    <div class="alert alert-info mb-4">
+        <i data-lucide="megaphone" style="width:20px; height:20px; color: var(--primary-600);"></i>
         <strong>{{ setting('welcome') }}</strong>
     </div>
     @endif
 
     <!-- API Credentials Card -->
-    <div class="api-credentials-card" style="background: var(--white); border-radius: 16px; padding: 2rem; box-shadow: 0 10px 30px rgba(241, 90, 34, 0.15); margin-bottom: 1.5rem; border: 2px solid var(--primary-orange);">
-        <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
-            <i data-lucide="key" style="width: 24px; height: 24px; color: var(--primary-orange); margin-right: 0.75rem;"></i>
-            <h6 style="font-size: 1rem; color: var(--primary-orange); margin: 0; font-weight: 700;">🔑 Your API Credentials</h6>
+    <div class="pro-card card mb-4">
+        <div class="card-header d-flex align-items-center">
+            <i data-lucide="key" style="width: 22px; height: 22px; color: var(--primary-600); margin-right: 0.5rem;"></i>
+            <span>Your API Credentials</span>
         </div>
-        
+        <div class="card-body">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
             <!-- User ID -->
-            <div style="background: var(--cream); border-radius: 12px; padding: 1.25rem; border: 1px solid rgba(241, 90, 34, 0.2);">
+            <div class="filter-bar">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
                     <label style="font-size: 0.875rem; color: var(--text-light); font-weight: 600;">User ID</label>
-                    <button onclick="copyToClipboard('userid', '{{ user('userid') }}')" style="background: transparent; border: none; cursor: pointer; color: var(--primary-orange); padding: 0.25rem;">
+                    <button onclick="copyToClipboard('userid', '{{ user('userid') }}')" style="background: transparent; border: none; cursor: pointer; color: var(--primary-600); padding: 0.25rem;">
                         <i data-lucide="copy" style="width: 16px; height: 16px;"></i>
                     </button>
                 </div>
                 <div style="display: flex; align-items: center;">
-                    <input type="text" id="userid" value="{{ user('userid') }}" readonly style="flex: 1; background: white; border: 1px solid rgba(241, 90, 34, 0.3); border-radius: 8px; padding: 0.75rem; color: var(--text-dark); font-weight: 600; font-family: monospace; font-size: 0.95rem;">
+                    <input type="text" id="userid" value="{{ user('userid') }}" readonly style="flex: 1; background: white; border: 1px solid rgba(22, 163, 74, 0.25); border-radius: 8px; padding: 0.75rem; color: var(--text-dark); font-weight: 600; font-family: monospace; font-size: 0.95rem;">
                 </div>
             </div>
 
             <!-- API Token -->
-            <div style="background: var(--cream); border-radius: 12px; padding: 1.25rem; border: 1px solid rgba(241, 90, 34, 0.2);">
+            <div class="filter-bar">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
                     <label style="font-size: 0.875rem; color: var(--text-light); font-weight: 600;">API Token</label>
                     <div style="display: flex; gap: 0.5rem;">
-                        <button onclick="toggleTokenVisibility()" style="background: transparent; border: none; cursor: pointer; color: var(--primary-orange); padding: 0.25rem;">
+                        <button onclick="toggleTokenVisibility()" style="background: transparent; border: none; cursor: pointer; color: var(--primary-600); padding: 0.25rem;">
                             <i data-lucide="eye" id="eye-icon" style="width: 16px; height: 16px;"></i>
                         </button>
-                        <button onclick="copyToClipboard('token', '{{ user('token') }}')" style="background: transparent; border: none; cursor: pointer; color: var(--primary-orange); padding: 0.25rem;">
+                        <button onclick="copyToClipboard('token', '{{ user('token') }}')" style="background: transparent; border: none; cursor: pointer; color: var(--primary-600); padding: 0.25rem;">
                             <i data-lucide="copy" style="width: 16px; height: 16px;"></i>
                         </button>
                     </div>
                 </div>
                 <div style="display: flex; align-items: center;">
-                    <input type="password" id="token" value="{{ user('token') }}" readonly style="flex: 1; background: white; border: 1px solid rgba(241, 90, 34, 0.3); border-radius: 8px; padding: 0.75rem; color: var(--text-dark); font-weight: 600; font-family: monospace; font-size: 0.95rem;">
+                    <input type="password" id="token" value="{{ user('token') }}" readonly style="flex: 1; background: white; border: 1px solid rgba(22, 163, 74, 0.25); border-radius: 8px; padding: 0.75rem; color: var(--text-dark); font-weight: 600; font-family: monospace; font-size: 0.95rem;">
                 </div>
             </div>
         </div>
 
         <!-- Important Note -->
-        <div style="background: rgba(241, 90, 34, 0.08); border-left: 4px solid var(--primary-orange); padding: 1rem 1.25rem; margin-top: 1.5rem; border-radius: 8px;">
+        <div style="background: rgba(22, 163, 74, 0.08); border-left: 4px solid var(--primary-500); padding: 1rem 1.25rem; margin-top: 1.5rem; border-radius: 8px;">
             <div style="display: flex; align-items: start;">
-                <i data-lucide="alert-triangle" style="width: 18px; height: 18px; color: var(--primary-orange); margin-right: 0.75rem; flex-shrink: 0; margin-top: 0.125rem;"></i>
+                <i data-lucide="alert-triangle" style="width: 18px; height: 18px; color: var(--primary-600); margin-right: 0.75rem; flex-shrink: 0; margin-top: 0.125rem;"></i>
                 <p style="margin: 0; font-size: 0.875rem; color: var(--text-dark); line-height: 1.5;">
-                    <strong style="color: var(--primary-orange);">Security Notice:</strong> Never share your API credentials with anyone. Keep them secure and use them only in your server-side code. View the <a href="/user/pgdocs" style="color: var(--primary-orange); text-decoration: underline; font-weight: 600;">API Documentation</a> for integration details.
+                    <strong style="color: var(--primary-600);">Security Notice:</strong> Never share your API credentials with anyone. Keep them secure and use them only in your server-side code. View the <a href="/user/pgdocs" style="color: var(--primary-600); text-decoration: underline; font-weight: 600;">API Documentation</a> for integration details.
                 </p>
             </div>
+        </div>
         </div>
     </div>
 
     <!-- Wallet Balances Card -->
-    <div class="wallet-card">
-        <h6 class="wallet-title">💰 Your Wallet Balances</h6>
+    <div class="pro-card card wallet-card mb-4">
+        <div class="card-header">💰 Your Wallet Balances</div>
+        <div class="card-body">
         <div class="wallet-grid">
             <div class="wallet-item">
                 <h3>₹{{ number_format($currentPayinWallet ?? 0, 2) }}</h3>
@@ -279,15 +280,16 @@
             <div class="wallet-item">
                 <h3>₹{{ number_format($currentHoldWallet ?? 0, 2) }}</h3>
                 <p>Hold Wallet</p>
-                    </div>
-                    </div>
-                </div>
+            </div>
+        </div>
+        </div>
+    </div>
 
     <!-- Statistics Cards -->
     <div class="stats-grid">
         <div class="stat-card success">
             <div class="stat-icon">
-                <i data-lucide="trending-up" style="width:24px; height:24px; color: #F15A22;"></i>
+                <i data-lucide="trending-up" style="width:24px; height:24px; color: #16A34A;"></i>
                         </div>
             <div class="stat-label">Total Successful Pay-in</div>
             <div class="stat-value">₹{{ number_format($totalPayinSuccess ?? 0, 2) }}</div>
@@ -295,7 +297,7 @@
         
         <div class="stat-card info">
             <div class="stat-icon">
-                <i data-lucide="arrow-down-circle" style="width:24px; height:24px; color: #F15A22;"></i>
+                <i data-lucide="arrow-down-circle" style="width:24px; height:24px; color: #16A34A;"></i>
                         </div>
             <div class="stat-label">Total Successful Pay-out</div>
             <div class="stat-value">₹{{ number_format($totalPayoutSuccess ?? 0, 2) }}</div>
@@ -303,7 +305,7 @@
         
         <div class="stat-card warning">
             <div class="stat-icon">
-                <i data-lucide="activity" style="width:24px; height:24px; color: #FCA5A5;"></i>
+                <i data-lucide="activity" style="width:24px; height:24px; color: #F59E0B;"></i>
             </div>
             <div class="stat-label">Today's Successful</div>
             <div class="stat-value">{{ $tsuccesscount ?? 0 }}</div>
@@ -311,7 +313,7 @@
 
                     <div class="stat-card">
             <div class="stat-icon">
-                <i data-lucide="clock" style="width:24px; height:24px; color: #991B1B;"></i>
+                <i data-lucide="clock" style="width:24px; height:24px; color: #16A34A;"></i>
                         </div>
             <div class="stat-label">Today's Pending</div>
             <div class="stat-value">{{ $tpendingcount ?? 0 }}</div>
@@ -319,14 +321,13 @@
                     </div>
 
     <!-- Payin Analytics Section -->
-    <div class="chart-section">
-        <div class="chart-header">
-            <h6 class="chart-title">📊 Pay-in Analytics</h6>
-        </div>
+    <div class="pro-card card chart-section mb-4">
+        <div class="card-header">📊 Pay-in Analytics</div>
+        <div class="card-body">
         <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 1rem;">
             <div class="stat-card success">
                 <div class="stat-icon">
-                    <i data-lucide="calendar" style="width:24px; height:24px; color: #F15A22;"></i>
+                    <i data-lucide="calendar" style="width:24px; height:24px; color: #16A34A;"></i>
                 </div>
                 <div class="stat-label">Today Pay-in</div>
                 <div class="stat-value">₹{{ number_format($todayPayin ?? 0, 2) }}</div>
@@ -335,7 +336,7 @@
             
             <div class="stat-card info">
                 <div class="stat-icon">
-                    <i data-lucide="calendar-clock" style="width:24px; height:24px; color: #F15A22;"></i>
+                    <i data-lucide="calendar-clock" style="width:24px; height:24px; color: #16A34A;"></i>
                 </div>
                 <div class="stat-label">Yesterday Pay-in</div>
                 <div class="stat-value">₹{{ number_format($yesterdayPayin ?? 0, 2) }}</div>
@@ -344,7 +345,7 @@
             
             <div class="stat-card success">
                 <div class="stat-icon">
-                    <i data-lucide="calendar-days" style="width:24px; height:24px; color: #F15A22;"></i>
+                    <i data-lucide="calendar-days" style="width:24px; height:24px; color: #16A34A;"></i>
                 </div>
                 <div class="stat-label">Weekly Pay-in (7 Days)</div>
                 <div class="stat-value">₹{{ number_format($weeklyPayin ?? 0, 2) }}</div>
@@ -353,12 +354,13 @@
             
             <div class="stat-card info">
                 <div class="stat-icon">
-                    <i data-lucide="calendar-range" style="width:24px; height:24px; color: #F15A22;"></i>
+                    <i data-lucide="calendar-range" style="width:24px; height:24px; color: #16A34A;"></i>
                 </div>
                 <div class="stat-label">Monthly Pay-in</div>
                 <div class="stat-value">₹{{ number_format($monthlyPayin ?? 0, 2) }}</div>
                 <div class="stat-change">{{ number_format($monthlyPayin ?? 0, 0) }}</div>
             </div>
+        </div>
         </div>
     </div>
 
@@ -400,14 +402,14 @@
                 </div>
 
     <!-- Recent Transactions Table -->
-    <div class="transactions-card">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="mb-0">Recent Transactions</h5>
+    <div class="pro-card card transactions-card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span>Recent Transactions</span>
             <a href="/user/payin_report" class="btn btn-sm btn-primary">View All</a>
-                    </div>
-        
-                    <div class="table-responsive">
-            <table class="table table-modern">
+        </div>
+        <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-modern pro-table table-hover">
                             <thead>
                                 <tr>
                         <th>Transaction ID</th>
@@ -449,7 +451,8 @@
                             </tbody>
                         </table>
                     </div>
-                </div>
+        </div>
+    </div>
 
 </div>
 @endsection
@@ -474,8 +477,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     {
                         label: 'Pay-in Success',
                         data: last7DaysData.payinSuccess,
-                        borderColor: '#F15A22',
-                        backgroundColor: 'rgba(241, 90, 34, 0.2)',
+                        borderColor: '#16A34A',
+                        backgroundColor: 'rgba(22, 163, 74, 0.2)',
                         tension: 0.4,
                         fill: true,
                         borderWidth: 2
@@ -483,8 +486,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     {
                         label: 'Pay-out Success',
                         data: last7DaysData.payoutSuccess,
-                        borderColor: '#FCA5A5',
-                        backgroundColor: 'rgba(252, 165, 165, 0.2)',
+                        borderColor: '#A78BFA',
+                        backgroundColor: 'rgba(167, 139, 250, 0.2)',
                         tension: 0.4,
                         fill: true,
                         borderWidth: 2
@@ -519,7 +522,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             }
                         },
                         grid: {
-                            color: 'rgba(241, 90, 34, 0.1)'
+                            color: 'rgba(22, 163, 74, 0.12)'
                         }
                     },
                     x: {
@@ -527,7 +530,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             color: '#1F2937'
                         },
                         grid: {
-                            color: 'rgba(241, 90, 34, 0.1)'
+                            color: 'rgba(22, 163, 74, 0.12)'
                         }
                     }
                 }
@@ -549,9 +552,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 datasets: [{
                     data: [totalSuccess, totalPending, totalFailed],
                     backgroundColor: [
-                        '#F15A22',
-                        '#FCA5A5',
-                        '#991B1B'
+                        '#16A34A',
+                        '#A78BFA',
+                        '#C4B5FD'
                     ],
                     borderColor: '#1F1F1F',
                     borderWidth: 2
@@ -586,17 +589,17 @@ document.addEventListener('DOMContentLoaded', function() {
                     {
                         label: 'Pay-in',
                         data: payinData,
-                        backgroundColor: '#F15A22',
+                        backgroundColor: '#16A34A',
                         borderRadius: 6,
-                        borderColor: '#991B1B',
+                        borderColor: '#15803D',
                         borderWidth: 1
                     },
                     {
                         label: 'Pay-out',
                         data: payoutData,
-                        backgroundColor: '#FCA5A5',
+                        backgroundColor: '#A78BFA',
                         borderRadius: 6,
-                        borderColor: '#F15A22',
+                        borderColor: '#16A34A',
                         borderWidth: 1
                     }
                 ]
@@ -629,7 +632,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             }
                         },
                         grid: {
-                            color: 'rgba(241, 90, 34, 0.1)'
+                            color: 'rgba(22, 163, 74, 0.12)'
                         }
                     },
                     x: {
@@ -637,7 +640,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             color: '#1F2937'
                         },
                         grid: {
-                            color: 'rgba(241, 90, 34, 0.1)'
+                            color: 'rgba(22, 163, 74, 0.12)'
                         }
                     }
                 }
@@ -650,24 +653,20 @@ document.addEventListener('DOMContentLoaded', function() {
         const tokenInput = document.getElementById('token');
         const eyeIcon = document.getElementById('eye-icon');
         
-        console.log('Toggle called', tokenInput, eyeIcon); // Debug
         
         if (tokenInput && eyeIcon) {
             if (tokenInput.type === 'password') {
                 tokenInput.type = 'text';
                 eyeIcon.setAttribute('data-lucide', 'eye-off');
-                console.log('Showing token'); // Debug
             } else {
                 tokenInput.type = 'password';
                 eyeIcon.setAttribute('data-lucide', 'eye');
-                console.log('Hiding token'); // Debug
             }
             
             // Re-render icons if lucide is available
             setTimeout(function() {
                 if (typeof lucide !== 'undefined' && lucide.createIcons) {
                     lucide.createIcons();
-                    console.log('Icons recreated'); // Debug
                 }
             }, 10);
         }

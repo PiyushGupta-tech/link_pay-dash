@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment Failed - DhanKubera</title>
+    <title>Payment Failed - LinkPay</title>
     <style>
         * {
             margin: 0;
@@ -276,7 +276,7 @@
         </div>
 
         <div class="footer">
-            Need help? Contact <a href="mailto:support@dhankubera.com" class="support-link">support@dhankubera.com</a>
+            Need help? Contact <a href="mailto:support@linkpay.com" class="support-link">support@linkpay.com</a>
         </div>
     </div>
 </body>

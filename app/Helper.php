@@ -193,10 +193,18 @@ function encrypt_ibr($json_data, $Key, $salt = null)
 
 function setting($parameter)
 {
-    $data = Setting::where('name', $parameter)->first();
-    if ($data) {
-        return $data->value;
+    try {
+        $data = Setting::where('name', $parameter)->first();
+        if ($data) {
+            return $data->value;
+        }
+    } catch (\Throwable $e) {
+        // Database not ready or settings table missing
+        if ($parameter === 'app_name') {
+            return config('app.name', 'LinkPay');
+        }
     }
+    return null;
 }
 
 function CallbacksendToClientAdarsh($url,$data){

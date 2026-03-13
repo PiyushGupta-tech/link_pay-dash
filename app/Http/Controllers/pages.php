@@ -401,7 +401,10 @@ public function user_dashboard()
     // In settlement mode, show current wallet balance instead of today's raw transactions
     $currentUserId = user('userid');
     $userWallet = Wallet::where('userid', $currentUserId)->first();
-    $tamount = $userWallet ? $userWallet->payin : 0;
+    $tamount = 0;
+    if ($userWallet) {
+        $tamount = Schema::hasColumn('wallets', 'payin') ? (float) ($userWallet->payin ?? 0) : (float) ($userWallet->wallet ?? 0);
+    }
     
     // Debug logging
     \Log::info("Dashboard Debug - User ID: {$currentUserId}, Wallet: " . json_encode($userWallet ? $userWallet->toArray() : 'Not found'));
@@ -430,22 +433,24 @@ public function user_dashboard()
                                     return $item;
                                 });
 
-    // Fetch last 10 Payout Requests
-    $payouts = PayoutRequest::where('userid', $userId)
-                           ->select(
-                               'transaction_id',
-                               'amount',
-                               'status',
-                               'created_at'
-                           )
-                           ->latest()
-                           ->limit(10)
-                           ->get()
-                           ->map(function ($item) {
-                               $item->type = 'PayOut';
-                               $item->formatted_status = $this->formatStatus($item->status);
-                               return $item;
-                           });
+    // Fetch last 10 Payout Requests (only if table has required columns)
+    $payouts = collect();
+    if (Schema::hasTable('payout_requests') && Schema::hasColumn('payout_requests', 'userid') && Schema::hasColumn('payout_requests', 'amount')) {
+        try {
+            $payouts = PayoutRequest::where('userid', $userId)
+                               ->latest()
+                               ->limit(10)
+                               ->get()
+                               ->map(function ($item) {
+                                   $item->type = 'PayOut';
+                                   $item->transaction_id = $item->transaction_id ?? ('PO-' . ($item->id ?? ''));
+                                   $item->formatted_status = $this->formatStatus($item->status ?? 0);
+                                   return $item;
+                               });
+        } catch (\Throwable $e) {
+            $payouts = collect();
+        }
+    }
 
     // Merge the collections
     $mergedTransactions = $payins->merge($payouts);
@@ -475,10 +480,15 @@ public function user_dashboard()
             ->where('status', 1)->whereBetween('created_at', [$dayStart, $dayEnd])->sum('amount');
         $last7DaysData['payinFailed'][] = Payment_request::where('userid', $userId)
             ->where('status', 2)->whereBetween('created_at', [$dayStart, $dayEnd])->sum('amount');
-        $last7DaysData['payoutSuccess'][] = PayoutRequest::where('userid', $userId)
-            ->where('status', 1)->whereBetween('created_at', [$dayStart, $dayEnd])->sum('amount');
-        $last7DaysData['payoutFailed'][] = PayoutRequest::where('userid', $userId)
-            ->where('status', 2)->whereBetween('created_at', [$dayStart, $dayEnd])->sum('amount');
+        if (Schema::hasTable('payout_requests') && Schema::hasColumn('payout_requests', 'userid')) {
+            $last7DaysData['payoutSuccess'][] = PayoutRequest::where('userid', $userId)
+                ->where('status', 1)->whereBetween('created_at', [$dayStart, $dayEnd])->sum('amount');
+            $last7DaysData['payoutFailed'][] = PayoutRequest::where('userid', $userId)
+                ->where('status', 2)->whereBetween('created_at', [$dayStart, $dayEnd])->sum('amount');
+        } else {
+            $last7DaysData['payoutSuccess'][] = 0;
+            $last7DaysData['payoutFailed'][] = 0;
+        }
     }
 
     // Data for Monthly Transaction Volume (Last 6 months)
@@ -494,10 +504,9 @@ public function user_dashboard()
                                 ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
                                 ->sum('amount');
         
-        $payoutVolume = PayoutRequest::where('userid', $userId)
-                                ->where('status', 1)
-                                ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
-                                ->sum('amount');
+        $payoutVolume = (Schema::hasTable('payout_requests') && Schema::hasColumn('payout_requests', 'userid'))
+            ? PayoutRequest::where('userid', $userId)->where('status', 1)->whereBetween('created_at', [$startOfMonth, $endOfMonth])->sum('amount')
+            : 0;
 
         $monthlyVolumeData[] = ['payin' => $payinVolume, 'payout' => $payoutVolume];
         $months[] = $month->format('M Y');
@@ -506,8 +515,10 @@ public function user_dashboard()
     // Total lifetime statistics
     $totalPayinSuccess = Payment_request::where('userid', $userId)->where('status', 1)->sum('amount');
     $totalPayinFailed = Payment_request::where('userid', $userId)->where('status', 2)->sum('amount');
-    $totalPayoutSuccess = PayoutRequest::where('userid', $userId)->where('status', 1)->sum('amount');
-    $totalPayoutFailed = PayoutRequest::where('userid', $userId)->where('status', 2)->sum('amount');
+    $totalPayoutSuccess = (Schema::hasTable('payout_requests') && Schema::hasColumn('payout_requests', 'userid'))
+        ? PayoutRequest::where('userid', $userId)->where('status', 1)->sum('amount') : 0;
+    $totalPayoutFailed = (Schema::hasTable('payout_requests') && Schema::hasColumn('payout_requests', 'userid'))
+        ? PayoutRequest::where('userid', $userId)->where('status', 2)->sum('amount') : 0;
 
     // Payin Analytics - Today, Yesterday, Weekly, Monthly
     $todayPayin = Payment_request::where('userid', $userId)
@@ -530,10 +541,10 @@ public function user_dashboard()
         ->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfDay()])
         ->sum('amount');
 
-    // Get current wallet balances for display
-    $currentPayinWallet = $userWallet ? $userWallet->payin : 0;
-    $currentPayoutWallet = $userWallet ? $userWallet->payout : 0;
-    $currentHoldWallet = $userWallet ? $userWallet->hold : 0;
+    // Get current wallet balances for display (columns may not exist in all setups)
+    $currentPayinWallet = $userWallet && Schema::hasColumn('wallets', 'payin') ? (float) ($userWallet->payin ?? 0) : 0;
+    $currentPayoutWallet = $userWallet && Schema::hasColumn('wallets', 'payout') ? (float) ($userWallet->payout ?? 0) : 0;
+    $currentHoldWallet = $userWallet && Schema::hasColumn('wallets', 'hold') ? (float) ($userWallet->hold ?? 0) : 0;
 
     $response = response()->view('user.dashboard', compact(
         'tamount',
@@ -609,22 +620,48 @@ private function formatStatus($status) {
     {
         return view('user.add_fund');
     }
-    public function user_add_fund_history()
+    public function user_add_fund_history(Request $request)
     {
         $title = "Fund history";
-        // Show all add_fund transactions including:
-        // 1. Hold amounts from settlement
-        // 2. Admin amount transfers (add_fund credits)
-        // 3. Admin deductions (admin_deduction debits)
-        // 4. Other add_fund transactions
-        $transaction = Transaction::where('userid', user('userid'))
+        $query = Transaction::where('userid', user('userid'))
             ->where(function($q) {
                 $q->where('category', 'add_fund')
-                  ->orWhere('category', 'admin_deduction'); // Include admin deductions
-            })
-            ->orderBy('id', 'desc')
-            ->get();
-        return view('user.add_fund_history', compact('transaction', 'title'));
+                  ->orWhere('category', 'admin_deduction');
+            });
+
+        // Category filter: add_fund | admin_deduction | all
+        $category_filter = $request->input('category_filter', '');
+        $status_filter = '';
+        if ($category_filter === 'add_fund') {
+            $query->where('category', 'add_fund');
+        } elseif ($category_filter === 'admin_deduction') {
+            $query->where('category', 'admin_deduction');
+        }
+
+        // Status filter: success | failed | pending | all
+        if (Schema::hasColumn((new Transaction)->getTable(), 'status')) {
+            $status_filter = $request->input('status_filter', '');
+            if ($status_filter === 'success' || $status_filter === '1') {
+                $query->where('status', 1);
+            } elseif ($status_filter === 'failed' || $status_filter === '2') {
+                $query->where('status', 2);
+            } elseif ($status_filter === 'pending' || $status_filter === '0') {
+                $query->where('status', 0);
+            }
+        }
+
+        // Date range filter
+        $from_date = $request->input('from_date');
+        $to_date = $request->input('to_date');
+        if ($from_date) {
+            $query->whereDate('created_at', '>=', $from_date);
+        }
+        if ($to_date) {
+            $query->whereDate('created_at', '<=', $to_date);
+        }
+
+        $transaction = $query->orderBy('id', 'desc')->get();
+        return view('user.add_fund_history', compact('transaction', 'title', 'from_date', 'to_date', 'category_filter', 'status_filter'));
     }
     public function user_activation()
     {
@@ -725,17 +762,114 @@ private function formatStatus($status) {
         // $list = Investment::where('userid',user('userid'))->where('category','aadhar_uses')->orderBy('id', 'desc')->get();
         return view('user.sponser_income', compact('list', 'title'));
     }
-    public function payout_report(Request $request)
-    {
-        $title = "PayOut Report";
-        $userId = user('userid'); // Assuming user() helper is available and returns the authenticated user's ID
 
-        // Check if user is authenticated
+    /**
+     * Referral Merchants – list of merchants referred by the current user (sponserid = current user).
+     * Shows user's referral code and shareable link; enter that code at login to auto-redirect here.
+     */
+    public function referral_merchants(Request $request)
+    {
+        $userId = user('userid');
         if (!$userId) {
-            return redirect('/')->with('error', 'Please login to view payout report');
+            return redirect('/login')->with('error', 'Please login to view referral merchants');
+        }
+        $currentUser = user::where('userid', $userId)->first();
+        $referralCode = null;
+        if ($currentUser) {
+            if (Schema::hasColumn('users', 'referral_code') && !empty($currentUser->referral_code)) {
+                $referralCode = $currentUser->referral_code;
+            }
+            if (!$referralCode && !empty($currentUser->code)) {
+                $referralCode = $currentUser->code;
+            }
+        }
+        $referralCode = $referralCode ?? $userId;
+        $shareUrl = url('/login?ref=' . urlencode($referralCode));
+
+        $list = collect([]);
+        $search = $request->input('search', '');
+        if (Schema::hasColumn('users', 'sponserid')) {
+            $q = user::where('sponserid', $userId);
+            if ($search !== '' && trim((string)$search) !== '') {
+                $term = '%' . trim((string)$search) . '%';
+                $q->where(function ($query) use ($term) {
+                    $query->where('userid', 'like', $term)
+                        ->orWhere('name', 'like', $term)
+                        ->orWhere('email', 'like', $term);
+                    if (Schema::hasColumn('users', 'mobile')) {
+                        $query->orWhere('mobile', 'like', $term);
+                    }
+                });
+            }
+            $list = $q->orderBy('id', 'desc')->get();
         }
 
-        // Start with the base query
+        $title = 'Referral Merchants';
+        return view('user.referral_merchants', compact('list', 'title', 'referralCode', 'shareUrl', 'search'));
+    }
+
+    /**
+     * Ensure the given userid is a referred merchant of the current user (sponserid = me). Returns the user model or null.
+     */
+    private function ensureReferredMerchant($userid)
+    {
+        $me = user('userid');
+        if (!$me || !Schema::hasColumn('users', 'sponserid')) {
+            return null;
+        }
+        return user::where('userid', $userid)->where('sponserid', $me)->first();
+    }
+
+    public function referral_merchant_payin_report(Request $request, $userid)
+    {
+        $referred = $this->ensureReferredMerchant($userid);
+        if (!$referred) {
+            return redirect('/user/referral-merchants')->with('error', 'You can only view reports of merchants you referred.');
+        }
+        $title = 'PayIn Report – ' . ($referred->name ?? $referred->userid) . ' (referred)';
+        return $this->runPayinReportForUser($request, $userid, $title);
+    }
+
+    public function referral_merchant_payout_report(Request $request, $userid)
+    {
+        $referred = $this->ensureReferredMerchant($userid);
+        if (!$referred) {
+            return redirect('/user/referral-merchants')->with('error', 'You can only view reports of merchants you referred.');
+        }
+        $title = 'PayOut Report – ' . ($referred->name ?? $referred->userid) . ' (referred)';
+        return $this->runPayoutReportForUser($request, $userid, $title);
+    }
+
+    public function referral_merchant_ledger(Request $request, $userid)
+    {
+        $referred = $this->ensureReferredMerchant($userid);
+        if (!$referred) {
+            return redirect('/user/referral-merchants')->with('error', 'You can only view transactions of merchants you referred.');
+        }
+        // Only successful transactions (status = 1) for the referred merchant
+        $q = Payment_request::where('userid', $userid);
+        if (Schema::hasColumn('payment_requests', 'status')) {
+            $q->where('status', 1);
+        }
+        $list = $q->orderBy('id', 'desc')->paginate(50);
+        $list->getCollection()->transform(function ($item) {
+            return $this->appendGatewayMeta($item);
+        });
+        $title = 'Successful transactions – ' . ($referred->name ?? $referred->userid) . ' (referred)';
+        return view('user.referral_merchant_ledger', compact('list', 'title', 'referred'));
+    }
+
+    public function payout_report(Request $request)
+    {
+        $userId = user('userid');
+        if (!$userId) {
+            return redirect('/login')->with('error', 'Please login to view payout report');
+        }
+        return $this->runPayoutReportForUser($request, $userId, 'PayOut Report');
+    }
+
+    private function runPayoutReportForUser(Request $request, $userId, $title = 'PayOut Report')
+    {
         $query = PayoutRequest::where('userid', $userId);
                                // Removed ->where('byApi',1) based on your provided code, re-add if needed
 
@@ -782,14 +916,15 @@ private function formatStatus($status) {
     }
    public function payin_report(Request $request)
     {
-        $title = "PayIn Report";
-        $userId = user('userid'); // Assuming user() helper is available and returns the authenticated user's ID
-
-        // Check if user is authenticated
+        $userId = user('userid');
         if (!$userId) {
-            return redirect('/')->with('error', 'Please login to view payin report');
+            return redirect('/login')->with('error', 'Please login to view payin report');
         }
+        return $this->runPayinReportForUser($request, $userId, 'PayIn Report');
+    }
 
+    private function runPayinReportForUser(Request $request, $userId, $title = 'PayIn Report')
+    {
         $period = $request->input('period', 'all');
 
         // Start with the base query - now includes ALL transactions (pending, success, failed)
@@ -1008,11 +1143,14 @@ private function formatStatus($status) {
             ->first();
         $avgTransactionAmount = (float) ($avgAmount->avg_amount ?? 0);
 
-        // Peak hours analysis (hourly distribution)
+        // Peak hours analysis (hourly distribution) — SQLite uses strftime, MySQL uses HOUR()
+        $hourColSql = \Illuminate\Support\Facades\DB::getDriverName() === 'sqlite'
+            ? "CAST(strftime('%H', created_at) AS INTEGER)"
+            : 'HOUR(created_at)';
         $hourlyData = [];
         for ($hour = 0; $hour < 24; $hour++) {
             $hourStats = (clone $analyticsQuery)
-                ->whereRaw('HOUR(created_at) = ?', [$hour])
+                ->whereRaw("{$hourColSql} = ?", [$hour])
                 ->where('status', 1)
                 ->selectRaw('COUNT(*) as count, SUM(amount) as amount')
                 ->first();
@@ -1035,8 +1173,8 @@ private function formatStatus($status) {
         $todayData = (clone $analyticsQuery)
             ->whereDate('created_at', Carbon::today())
             ->where('status', 1)
-            ->selectRaw('HOUR(created_at) as hour, COUNT(*) as count, SUM(amount) as amount')
-            ->groupBy('hour')
+            ->selectRaw("{$hourColSql} as hour, COUNT(*) as count, SUM(amount) as amount")
+            ->groupByRaw($hourColSql)
             ->orderBy('hour')
             ->get();
         $periodAnalytics['today'] = $todayData->map(function($item) {
@@ -1051,8 +1189,8 @@ private function formatStatus($status) {
         $yesterdayData = (clone $analyticsQuery)
             ->whereDate('created_at', Carbon::yesterday())
             ->where('status', 1)
-            ->selectRaw('HOUR(created_at) as hour, COUNT(*) as count, SUM(amount) as amount')
-            ->groupBy('hour')
+            ->selectRaw("{$hourColSql} as hour, COUNT(*) as count, SUM(amount) as amount")
+            ->groupByRaw($hourColSql)
             ->orderBy('hour')
             ->get();
         $periodAnalytics['yesterday'] = $yesterdayData->map(function($item) {
@@ -1121,6 +1259,7 @@ private function formatStatus($status) {
         $response->headers->set('Last-Modified', gmdate('D, d M Y H:i:s') . ' GMT');
         return $response;
     }
+
     public function settlement_report(Request $request)
     {
         $title = "Settlement Report";
@@ -1243,7 +1382,7 @@ private function formatStatus($status) {
         }
         
         // Get company/site settings
-        $siteName = Setting::where('name', 'app_name')->value('value') ?? 'Dhankubera';
+        $siteName = Setting::where('name', 'app_name')->value('value') ?? 'LinkPay';
         $siteEmail = Setting::where('name', 'app_email')->value('value') ?? '';
         $sitePhone = Setting::where('name', 'app_phone')->value('value') ?? '';
         $siteAddress = Setting::where('name', 'app_address')->value('value') ?? '';
@@ -1726,75 +1865,64 @@ private function formatStatus($status) {
     {
         $adminuserid = admin('userid');
         $successRatio = 0;
-        if(admin('role') == 'admin'){
-            $total_user = user::where('isadmin',null)->orderBy('id','desc')->count();
-            $today_user = user::where('isadmin',null)->whereDate('created_at', Carbon::today())->count();
+        $isAdminRole = (admin('role') === 'admin' || !empty(session()->get('adminlogin')->isadmin));
+        if ($isAdminRole) {
+            $total_user = user::where('isadmin', null)->orderBy('id', 'desc')->count();
+            $today_user = user::where('isadmin', null)->whereDate('created_at', Carbon::today())->count();
             $adminamount = Wallet::sum('wallet');
-            
-        }else{
-            $adminamount = Wallet::where('userid',$adminuserid)->sum('wallet');
-            $total_user = user::where('isadmin',null)->where('papa',$adminuserid)->orderBy('id','desc')->count();
-            $today_user = user::where('isadmin',null)->whereDate('created_at', Carbon::today())->where('papa',$adminuserid)->count();
+        } else {
+            $adminamount = Wallet::where('userid', $adminuserid)->sum('wallet');
+            $userQuery = user::where('isadmin', null);
+            if (Schema::hasColumn('users', 'papa')) {
+                $userQuery->where('papa', $adminuserid);
+            }
+            $total_user = (clone $userQuery)->orderBy('id', 'desc')->count();
+            $today_user = (clone $userQuery)->whereDate('created_at', Carbon::today())->count();
         }
-        $padminamount = Wallet::sum('payin');
-        $payoutadminamount = Wallet::sum('payout');
-        $holdamount = Wallet::sum('hold');
-        $mlmrevenue['todayrecharge'] = Transaction::where('category','add_fund')->whereDate('created_at', Carbon::today())->count();
-        $mlmrevenue['todaypayin'] = Payment_request::where('status','1')->where('created_at','>=',date('Y-m-d').' 00:00:00')->sum('amount');
-        
-        $mlmrevenue['todaypayout'] = PayoutRequest::where('status','1')->where('created_at','>=',date('Y-m-d').' 00:00:00')->sum('amount');
-        $mlmrevenue['todaypayouttax'] = PayoutRequest::where('status','1')->where('created_at','>=',date('Y-m-d').' 00:00:00')->sum('tax');
+        $padminamount = Schema::hasColumn('wallets', 'payin') ? Wallet::sum('payin') : 0;
+        $payoutadminamount = Schema::hasColumn('wallets', 'payout') ? Wallet::sum('payout') : 0;
+        $holdamount = Schema::hasColumn('wallets', 'hold') ? Wallet::sum('hold') : 0;
+        $mlmrevenue['todayrecharge'] = Transaction::where('category', 'add_fund')->whereDate('created_at', Carbon::today())->count();
+        $mlmrevenue['todaypayin'] = Payment_request::where('status', '1')->where('created_at', '>=', date('Y-m-d') . ' 00:00:00')->sum('amount');
+        $mlmrevenue['todaypayout'] = (Schema::hasTable('payout_requests') && Schema::hasColumn('payout_requests', 'userid'))
+            ? PayoutRequest::where('status', '1')->where('created_at', '>=', date('Y-m-d') . ' 00:00:00')->sum('amount') : 0;
+        $mlmrevenue['todaypayouttax'] = (Schema::hasTable('payout_requests') && Schema::hasColumn('payout_requests', 'tax'))
+            ? PayoutRequest::where('status', '1')->where('created_at', '>=', date('Y-m-d') . ' 00:00:00')->sum('tax') : 0;
         
         $mlmrevenue['totalwithdrawal'] = Transaction::where('category','withdrawal')->count();
         $SummaryData = false;
-        if(isset($r->from) && $r->from!="" && isset($r->to) && $r->to!=""){
-            if(admin('role') == "agent"){
-                $SummaryData = User::query()
-                ->withLedgerStats($r->from, $r->to)   // <‑‑ supply the date range
-                ->where('papa',admin('userid'))
-                ->orderByDesc('userid')
-                ->get();
-            }else{
-                $SummaryData = User::query()
-                ->withLedgerStats($r->from, $r->to)   // <‑‑ supply the date range
-                ->orderByDesc('userid')
-                ->get();
+        if (isset($r->from) && $r->from != '' && isset($r->to) && $r->to != '') {
+            try {
+                $summaryQuery = user::query()->withLedgerStats($r->from, $r->to);
+                if ((admin('role') === 'agent') && Schema::hasColumn('users', 'papa')) {
+                    $summaryQuery->where('papa', admin('userid'));
+                }
+                $SummaryData = $summaryQuery->orderByDesc('userid')->get();
+            } catch (\Throwable $e) {
+                $SummaryData = collect();
             }
         }
         ///////////////////
-        function ledgerChunk(string $table, Carbon $from, Carbon $to, bool $isPayout = false): array
-{
-    // for payouts we need amount + tax, otherwise just amount
-    $money = $isPayout ? 'amount + tax' : 'amount';
-    if(admin('role') == "agent"){
-        $usid = admin('userid');
-        return (array) DB::table("$table as t")                     //  ← alias "t" for clarity
-    ->leftJoin('users as u', 'u.userid', '=', 't.userid')   //  users.userid = $table.userid
-    ->where('u.papa', $usid)                                //  only rows owned by this agent
-    ->whereBetween('t.created_at', [$from, $to])            //  date window
-    ->selectRaw("
-        SUM(CASE WHEN t.status = 0 THEN 1          END) AS pending_cnt,
-        SUM(CASE WHEN t.status = 0 THEN $money      END) AS pending_sum,
-        SUM(CASE WHEN t.status = 1 THEN 1          END) AS success_cnt,
-        SUM(CASE WHEN t.status = 1 THEN $money      END) AS success_sum,
-        SUM(CASE WHEN t.status = 2 THEN 1          END) AS failed_cnt,
-        SUM(CASE WHEN t.status = 2 THEN $money      END) AS failed_sum
-    ")
-    ->first();
-    }
-    return (array) DB::table($table)
-        ->whereBetween('created_at', [$from, $to])
-        ->selectRaw("
-            SUM(CASE WHEN status = 0 THEN 1 END)          AS pending_cnt,
-            SUM(CASE WHEN status = 0 THEN $money END)      AS pending_sum,
-            SUM(CASE WHEN status = 1 THEN 1 END)          AS success_cnt,
-            SUM(CASE WHEN status = 1 THEN $money END)      AS success_sum,
-            SUM(CASE WHEN status = 2 THEN 1 END)          AS failed_cnt,
-            SUM(CASE WHEN status = 2 THEN $money END)      AS failed_sum
-        ")->first();
-        
-    
-}
+        $ledgerChunk = function (string $table, Carbon $from, Carbon $to, bool $isPayout = false): array {
+            if ($table === 'payout_requests' && (!Schema::hasTable('payout_requests') || !Schema::hasColumn('payout_requests', 'userid') || !Schema::hasColumn('payout_requests', 'amount'))) {
+                return ['pending_cnt' => 0, 'pending_sum' => 0, 'success_cnt' => 0, 'success_sum' => 0, 'failed_cnt' => 0, 'failed_sum' => 0];
+            }
+            $money = ($isPayout && Schema::hasTable('payout_requests') && Schema::hasColumn('payout_requests', 'tax')) ? 'amount + tax' : 'amount';
+            if ((admin('role') === 'agent') && Schema::hasColumn('users', 'papa')) {
+                $usid = admin('userid');
+                $row = DB::table("{$table} as t")
+                    ->leftJoin('users as u', 'u.userid', '=', 't.userid')
+                    ->where('u.papa', $usid)
+                    ->whereBetween('t.created_at', [$from, $to])
+                    ->selectRaw("SUM(CASE WHEN t.status = 0 THEN 1 END) AS pending_cnt, SUM(CASE WHEN t.status = 0 THEN {$money} END) AS pending_sum, SUM(CASE WHEN t.status = 1 THEN 1 END) AS success_cnt, SUM(CASE WHEN t.status = 1 THEN {$money} END) AS success_sum, SUM(CASE WHEN t.status = 2 THEN 1 END) AS failed_cnt, SUM(CASE WHEN t.status = 2 THEN {$money} END) AS failed_sum")
+                    ->first();
+                return (array) $row;
+            }
+            $row = DB::table($table)->whereBetween('created_at', [$from, $to])
+                ->selectRaw("SUM(CASE WHEN status = 0 THEN 1 END) AS pending_cnt, SUM(CASE WHEN status = 0 THEN {$money} END) AS pending_sum, SUM(CASE WHEN status = 1 THEN 1 END) AS success_cnt, SUM(CASE WHEN status = 1 THEN {$money} END) AS success_sum, SUM(CASE WHEN status = 2 THEN 1 END) AS failed_cnt, SUM(CASE WHEN status = 2 THEN {$money} END) AS failed_sum")
+                ->first();
+            return (array) $row;
+        };
 
 /* ──────────────────────────────────────────────────────────────
  |  2. Build the five time windows
@@ -1819,8 +1947,8 @@ $TotalPendingCount = 0;
 $TotalFailedCount = 0;
 foreach ($windows as $label => [$from, $to]) {
 // return $label;
-    $pin  = ledgerChunk('payment_requests', $from, $to);          // pay‑ins
-    $pout = ledgerChunk('payout_requests',  $from, $to, true);    // pay‑outs (add tax)
+    $pin  = $ledgerChunk('payment_requests', $from, $to);          // pay‑ins
+    $pout = $ledgerChunk('payout_requests',  $from, $to, true);    // pay‑outs (add tax)
     $stats[$label] = [
         // Pay‑ins
         'TotalPayinPending'   => $pin['pending_cnt']  ?? 0,
@@ -1853,27 +1981,24 @@ if ($TotalTransactions > 0) {
 }
 // return $stats;
 
-        $row  = DB::selectOne("SHOW GLOBAL STATUS LIKE 'Queries'");
-        $curr = (int) $row->Value;
-        $now  = microtime(true);
-
-        // ❷ Pull the previous sample (if any) from cache
-        $prev      = Cache::get('qps_prev_total');
-        $prevTime  = Cache::get('qps_prev_time');
-
-        // ❸ Store the fresh values for the next request
-        Cache::put('qps_prev_total', $curr, 60);   // keep for 1 min
-        Cache::put('qps_prev_time',  $now,  60);
-
-        // ❹ If this is the first hit → we can't compute Δ yet
-        if ($prev === null || $prevTime === null) {
-            $finalQPS= 0;
+        $finalQPS = 0;
+        if (DB::getDriverName() === 'mysql') {
+            try {
+                $row  = DB::selectOne("SHOW GLOBAL STATUS LIKE 'Queries'");
+                $curr = (int) ($row->Value ?? 0);
+                $now  = microtime(true);
+                $prev     = Cache::get('qps_prev_total');
+                $prevTime = Cache::get('qps_prev_time');
+                Cache::put('qps_prev_total', $curr, 60);
+                Cache::put('qps_prev_time',  $now,  60);
+                if ($prev !== null && $prevTime !== null) {
+                    $elapsed = max($now - $prevTime, 0.001);
+                    $finalQPS = round(($curr - $prev) / $elapsed, 2);
+                }
+            } catch (\Throwable $e) {
+                $finalQPS = 0;
+            }
         }
-
-        // ❺ Calculate QPS = ΔQueries ÷ Δseconds
-        $elapsed = $now - $prevTime ?: 1;          // avoid division by zero
-        $qps     = ($curr - $prev) / $elapsed;
-        $finalQPS = round($qps, 2);
         return view('admin.dashboard',compact('finalQPS','successRatio','today_user','payoutadminamount','total_user','mlmrevenue','adminamount','padminamount','holdamount','SummaryData','stats'));
     }
     public function admin_category($id = null)
@@ -1965,7 +2090,7 @@ if ($TotalTransactions > 0) {
     {
         $period = $request->get('period', 'today'); // Get time period filter
         
-        if(admin('role') == "agent"){
+        if (admin('role') == "agent" && Schema::hasColumn('users', 'papa')) {
             $agentId = admin('userid');
             if($id == null){
                 $data = PayoutRequest::select('payout_requests.*')   // avoid "id" collisions
@@ -2013,7 +2138,7 @@ if ($TotalTransactions > 0) {
             ->leftJoin('users', 'users.userid', '=', 'payment_requests.userid');
         
         // Agent role filter
-        if(admin('role') == "agent"){
+        if (admin('role') == "agent" && Schema::hasColumn('users', 'papa')) {
             $agentId = admin('userid');
             $query->where('users.papa', $agentId);
         }
@@ -2067,9 +2192,9 @@ if ($TotalTransactions > 0) {
             $query->whereDate('payment_requests.created_at', '<=', Carbon::parse($toDate)->endOfDay());
         }
         
-        // Payment Gateway filter
+        // Payment Gateway filter (only if column exists)
         $gatewayFilter = $request->input('gateway_filter');
-        if($gatewayFilter !== null && $gatewayFilter !== ''){
+        if ($gatewayFilter !== null && $gatewayFilter !== '' && Schema::hasColumn('payment_requests', 'data6')) {
             $query->where('payment_requests.data6', $gatewayFilter);
         }
         
@@ -2078,7 +2203,7 @@ if ($TotalTransactions > 0) {
         $summaryQuery = Payment_request::leftJoin('users', 'users.userid', '=', 'payment_requests.userid');
         
         // Apply all the same filters to summary query
-        if(admin('role') == "agent"){
+        if (admin('role') == "agent" && Schema::hasColumn('users', 'papa')) {
             $agentId = admin('userid');
             $summaryQuery->where('users.papa', $agentId);
         }
@@ -2121,7 +2246,7 @@ if ($TotalTransactions > 0) {
             $summaryQuery->whereDate('payment_requests.created_at', '<=', Carbon::parse($toDate)->endOfDay());
         }
         
-        if($gatewayFilter !== null && $gatewayFilter !== ''){
+        if ($gatewayFilter !== null && $gatewayFilter !== '' && Schema::hasColumn('payment_requests', 'data6')) {
             $summaryQuery->where('payment_requests.data6', $gatewayFilter);
         }
         
@@ -2143,15 +2268,17 @@ if ($TotalTransactions > 0) {
         $includeAdminTransactions = $request->input('include_admin', '1') !== '0';
         
         $adminTransactions = collect([]);
-        if ($includeAdminTransactions) {
+        if ($includeAdminTransactions && Schema::hasTable('transactions')) {
             $transactionsQuery = DB::table('transactions')
                 ->select('transactions.*')
                 ->leftJoin('users', 'users.userid', '=', 'transactions.userid')
-                ->whereIn('transactions.category', ['admin_deduction', 'add_fund'])
-                ->where('transactions.status', 1); // Only successful admin transactions
+                ->whereIn('transactions.category', ['admin_deduction', 'add_fund']);
+            if (Schema::hasColumn('transactions', 'status')) {
+                $transactionsQuery->where('transactions.status', 1); // Only successful admin transactions
+            }
             
             // Apply same filters to transactions
-            if(admin('role') == "agent"){
+            if (admin('role') == "agent" && Schema::hasColumn('users', 'papa')) {
                 $agentId = admin('userid');
                 $transactionsQuery->where('users.papa', $agentId);
             }
@@ -2193,7 +2320,7 @@ if ($TotalTransactions > 0) {
             $pr->transaction_id = 'ADMIN_' . $txn->id;
             $pr->amount = (float) $txn->amount;
             $pr->tax = 0;
-            $pr->status = $txn->status;
+            $pr->status = isset($txn->status) ? (int) $txn->status : 1;
             $pr->data1 = $txn->data1 ?? ''; // Description
             $pr->data2 = $txn->data2 ?? ''; // Wallet type
             $pr->data3 = $txn->data3 ?? '';
@@ -2279,7 +2406,7 @@ if ($TotalTransactions > 0) {
         }
         
         // Apply agent filter if needed
-        if (admin('role') == "agent") {
+        if (admin('role') == "agent" && Schema::hasColumn('users', 'papa')) {
             $agentId = admin('userid');
             $baseQuery->leftJoin('users', 'users.userid', '=', 'payment_requests.userid')
                      ->where('users.papa', $agentId);
@@ -2316,12 +2443,15 @@ if ($TotalTransactions > 0) {
             ];
         }
         
-        // Hourly statistics for today
+        // Hourly statistics for today (SQLite: strftime, MySQL: HOUR)
+        $hourExpr = \Illuminate\Support\Facades\DB::getDriverName() === 'sqlite'
+            ? "CAST(strftime('%H', created_at) AS INTEGER)"
+            : 'HOUR(created_at)';
         $hourlyStats = [];
         for ($i = 0; $i < 24; $i++) {
             $hourQuery = clone $baseQuery;
             $hourStats = $hourQuery->whereDate('created_at', today())
-                                  ->whereRaw('HOUR(created_at) = ?', [$i]);
+                                  ->whereRaw("{$hourExpr} = ?", [$i]);
             
             $hourlyStats[] = [
                 'hour' => $i,
@@ -2344,12 +2474,15 @@ if ($TotalTransactions > 0) {
                                     ->limit(10)
                                     ->get();
         
-        // Gateway statistics
-        $gatewayStats = (clone $baseQuery)->selectRaw('data6 as gateway, COUNT(*) as count, SUM(amount) as amount')
-                                ->whereNotNull('data6')
-                                ->groupBy('data6')
-                                ->orderBy('count', 'desc')
-                                ->get();
+        // Gateway statistics (only if payment_requests has data6 column)
+        $gatewayStats = collect([]);
+        if (Schema::hasColumn('payment_requests', 'data6')) {
+            $gatewayStats = (clone $baseQuery)->selectRaw('data6 as gateway, COUNT(*) as count, SUM(amount) as amount')
+                                    ->whereNotNull('data6')
+                                    ->groupBy('data6')
+                                    ->orderBy('count', 'desc')
+                                    ->get();
+        }
         
         // Status distribution
         $statusDistribution = [
@@ -2402,7 +2535,7 @@ if ($TotalTransactions > 0) {
         }
         
         // Apply agent filter if needed
-        if (admin('role') == "agent") {
+        if (admin('role') == "agent" && Schema::hasColumn('users', 'papa')) {
             $agentId = admin('userid');
             $baseQuery->leftJoin('users', 'users.userid', '=', 'payout_requests.userid')
                      ->where('users.papa', $agentId);
@@ -2439,12 +2572,15 @@ if ($TotalTransactions > 0) {
             ];
         }
         
-        // Hourly statistics for today
+        // Hourly statistics for today (SQLite: strftime, MySQL: HOUR)
+        $hourExpr = \Illuminate\Support\Facades\DB::getDriverName() === 'sqlite'
+            ? "CAST(strftime('%H', created_at) AS INTEGER)"
+            : 'HOUR(created_at)';
         $hourlyStats = [];
         for ($i = 0; $i < 24; $i++) {
             $hourQuery = clone $baseQuery;
             $hourStats = $hourQuery->whereDate('created_at', today())
-                                  ->whereRaw('HOUR(created_at) = ?', [$i]);
+                                  ->whereRaw("{$hourExpr} = ?", [$i]);
             
             $hourlyStats[] = [
                 'hour' => $i,
@@ -2467,12 +2603,15 @@ if ($TotalTransactions > 0) {
                                     ->limit(10)
                                     ->get();
         
-        // Gateway statistics (using mode field for payout gateways)
-        $gatewayStats = (clone $baseQuery)->selectRaw('mode as gateway, COUNT(*) as count, SUM(amount) as amount')
-                                ->whereNotNull('mode')
-                                ->groupBy('mode')
-                                ->orderBy('count', 'desc')
-                                ->get();
+        // Gateway statistics (using mode field for payout gateways; only if column exists)
+        $gatewayStats = collect([]);
+        if (Schema::hasTable('payout_requests') && Schema::hasColumn('payout_requests', 'mode')) {
+            $gatewayStats = (clone $baseQuery)->selectRaw('mode as gateway, COUNT(*) as count, SUM(amount) as amount')
+                                    ->whereNotNull('mode')
+                                    ->groupBy('mode')
+                                    ->orderBy('count', 'desc')
+                                    ->get();
+        }
         
         // Status distribution
         $statusDistribution = [
@@ -3298,31 +3437,46 @@ $todayDate = date('Y-m-d')." 00:00:00";
     {
         $username = $request->username;
         $password = $request->password;
+        $referralCode = $request->input('referral_code');
+        if ($referralCode && is_string($referralCode)) {
+            $referralCode = trim($referralCode);
+            if ($referralCode !== '') {
+                session(['referral_code' => $referralCode]);
+            }
+        }
         
+        $wantsJson = $request->wantsJson() || $request->ajax();
         // Simple admin authentication - you can modify this as needed
         if ($username == 'admin' && $password == 'admin123') {
-            // Find admin user from database
-            $adminUser = user::where('role', 'admin')->first();
-            if ($adminUser) {
-                session(['adminlogin' => $adminUser]);
-            return redirect('/admin/dashboard');
-            } else {
-                // Create a default admin user if none exists
+            $adminUser = user::where('userid', 'ADMIN001')->orWhere('isadmin', '1')->first();
+            if (!$adminUser) {
                 $adminUser = new user();
                 $adminUser->userid = 'ADMIN001';
                 $adminUser->name = 'Admin';
                 $adminUser->email = 'admin@xpaisa.in';
-                $adminUser->phone = '9999999999';
-                $adminUser->role = 'admin';
-                $adminUser->status = 1;
+                $adminUser->mobile = '9999999999';
+                $adminUser->password = Hash::make('admin123');
+                $adminUser->isadmin = '1';
+                $adminUser->status = '1';
+                if (Schema::hasColumn('users', 'role')) {
+                    $adminUser->role = 'admin';
+                }
                 $adminUser->save();
-                
-                session(['adminlogin' => $adminUser]);
-                return redirect('/admin/dashboard');
             }
-        } else {
-            return redirect('/admin')->with('error', 'Invalid credentials');
+            session(['adminlogin' => $adminUser]);
+            $message = 'Login successful';
+            if ($referralCode && trim((string) $referralCode) !== '') {
+                $message .= ' Referral code applied.';
+            }
+            if ($wantsJson) {
+                return response()->json(['status' => 1, 'message' => $message, 'redirect' => '/admin/dashboard']);
+            }
+            return redirect('/admin/dashboard');
         }
+        if ($wantsJson) {
+            return response()->json(['status' => 0, 'message' => 'Invalid credentials']);
+        }
+        return redirect('/admin')->with('error', 'Invalid credentials');
     }
     
     public function admin_logout()
@@ -3446,6 +3600,27 @@ $todayDate = date('Y-m-d')." 00:00:00";
     {
         $username = $request->username;
         $password = $request->password;
+        $referralCode = $request->input('referral_code');
+        if ($referralCode && is_string($referralCode)) {
+            $referralCode = trim($referralCode);
+            if ($referralCode !== '') {
+                $referralValid = false;
+                $codeLower = strtolower($referralCode);
+                if (Schema::hasColumn('users', 'referral_code')) {
+                    $referralValid = user::whereRaw('LOWER(TRIM(referral_code)) = ?', [$codeLower])->exists();
+                }
+                if (!$referralValid && Schema::hasColumn('users', 'code')) {
+                    $referralValid = user::whereRaw('LOWER(TRIM(code)) = ?', [$codeLower])->exists();
+                }
+                if (!$referralValid) {
+                    return response()->json([
+                        'status' => 0,
+                        'message' => 'Invalid referral code. Please check and try again or leave it blank.'
+                    ]);
+                }
+                session(['referral_code' => $referralCode]);
+            }
+        }
         
         $user = user::where('userid', $username)
                    ->orWhere('email', $username)
@@ -3454,19 +3629,37 @@ $todayDate = date('Y-m-d')." 00:00:00";
         
         if ($user && $user->status == 1) {
             if (Hash::check($password, $user->password)) {
-                if ($user->isadmin) {
+                $isAdmin = !empty($user->isadmin) || (isset($user->role) && $user->role === 'admin');
+                if ($isAdmin) {
+                    session(['userlogin' => null]);
                     session(['adminlogin' => $user]);
+                    $message = 'Login successful';
+                    if ($referralCode && trim((string) $referralCode) !== '') {
+                        $message .= ' Referral code applied.';
+                    }
                     return response()->json([
                         'status' => 1,
-                        'message' => 'Login successful',
+                        'message' => $message,
                         'redirect' => '/admin/dashboard'
                     ]);
                 } else {
+                    session(['adminlogin' => null]);
                     session(['userlogin' => $user]);
+                    $message = 'Login successful';
+                    $redirectTo = '/dashboard';
+                    if ($referralCode && trim((string) $referralCode) !== '') {
+                        $message .= '. Referral code applied.';
+                        // Map referral code to page: LP001–LP010 (and any in config) → referral panel
+                        $codeKey = strtoupper(trim($referralCode));
+                        $map = config('referral.redirect_map', []);
+                        if (isset($map[$codeKey])) {
+                            $redirectTo = $map[$codeKey];
+                        }
+                    }
                     return response()->json([
                         'status' => 1,
-                        'message' => 'Login successful',
-                        'redirect' => '/dashboard'
+                        'message' => $message,
+                        'redirect' => $redirectTo
                     ]);
                 }
             } else {

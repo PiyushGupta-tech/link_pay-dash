@@ -3,19 +3,19 @@
 @section('css')
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
-    /* NEW COLOR THEME - Orange & Cream */
+    /* Purple theme - same as merchant */
     :root {
-        --primary-orange: #F15A22;
-        --light-cream: #FFEDD5;
+        --primary-orange: #16A34A;
+        --light-cream: #F0FDF4;
         --white: #FFFFFF;
         --text-dark: #1F2937;
         --text-light: #6B7280;
-        --success-color: #F15A22;
+        --success-color: #16A34A;
         --danger-color: #DC2626;
         --warning-color: #F59E0B;
-        --info-color: #F15A22;
-        --light-bg: #FFEDD5;
-        --card-shadow: 0 2px 8px rgba(241, 90, 34, 0.15);
+        --info-color: #16A34A;
+        --light-bg: #F0FDF4;
+        --card-shadow: 0 2px 8px rgba(22, 163, 74, 0.18);
     }
     
     .page-content {
@@ -45,7 +45,7 @@
     .dt-chip .icon{width:14px;height:14px;display:inline-block;opacity:.7}
     .dt-sub{display:block;text-align:right;font-size:.7rem;color:#6B7280;margin-top:.15rem}
     
-    /* Metric Cards - Orange Theme */
+    /* Metric Cards - Purple theme */
     .metric-card {
         background: var(--white);
         border-radius: 12px;
@@ -58,7 +58,7 @@
     
     .metric-card:hover {
         transform: translateY(-3px);
-        box-shadow: 0 6px 20px rgba(241, 90, 34, 0.25);
+        box-shadow: 0 6px 20px rgba(22, 163, 74, 0.25);
     }
     
     .metric-label {
@@ -99,7 +99,7 @@
         border-radius: 12px;
         padding: 1rem;
         box-shadow: var(--card-shadow);
-        border: 1px solid rgba(241, 90, 34, 0.2);
+        border: 1px solid rgba(22, 163, 74, 0.2);
     }
     
     .period-header {
@@ -217,7 +217,7 @@
     }
     
     .status-badge.success {
-        background: rgba(241, 90, 34, 0.1);
+        background: rgba(22, 163, 74, 0.1);
         color: var(--primary-orange);
         border: 1px solid var(--primary-orange);
     }
@@ -241,7 +241,7 @@
         padding: 1.25rem;
         box-shadow: var(--card-shadow);
         margin-bottom: 1rem;
-        border: 1px solid rgba(241, 90, 34, 0.2);
+        border: 1px solid rgba(22, 163, 74, 0.2);
     }
     
     .filter-section h6 {
@@ -262,7 +262,7 @@
     .filter-section .form-control {
         font-size: 0.8rem;
         padding: 0.5rem;
-        border: 2px solid rgba(241, 90, 34, 0.3);
+        border: 2px solid rgba(22, 163, 74, 0.3);
         border-radius: 6px;
     }
     
@@ -281,7 +281,7 @@
         margin-top: 1rem;
         max-height: 400px;
         overflow-y: auto;
-        border: 1px solid rgba(241, 90, 34, 0.2);
+        border: 1px solid rgba(22, 163, 74, 0.2);
     }
     
     .summary-table-container h6 {
@@ -305,7 +305,7 @@
     
     .summary-table tbody td {
         padding: 0.75rem;
-        border-bottom: 1px solid rgba(241, 90, 34, 0.1);
+        border-bottom: 1px solid rgba(22, 163, 74, 0.1);
         color: var(--text-dark);
     }
     
@@ -321,7 +321,7 @@
         padding: 1.25rem;
         box-shadow: var(--card-shadow);
         margin-bottom: 1rem;
-        border: 1px solid rgba(241, 90, 34, 0.2);
+        border: 1px solid rgba(22, 163, 74, 0.2);
     }
     
     .chart-header {
@@ -886,12 +886,12 @@ function getPayinChartData(period) {
                 data.SumPayinPending || 0
             ],
             backgroundColor: [
-                'rgba(241, 90, 34, 0.8)',   // Success - Orange
+                'rgba(22, 163, 74, 0.8)',   // Success - Purple
                 'rgba(220, 38, 38, 0.8)',   // Failed - Red
                 'rgba(245, 158, 11, 0.8)'   // Pending - Yellow
             ],
             borderColor: [
-                'rgb(241, 90, 34)',
+                'rgb(22, 163, 74)',
                 'rgb(220, 38, 38)',
                 'rgb(245, 158, 11)'
             ],
@@ -913,12 +913,12 @@ function getPayoutChartData(period) {
                 data.SumPayoutPending || 0
             ],
             backgroundColor: [
-                'rgba(241, 90, 34, 0.8)',
+                'rgba(22, 163, 74, 0.8)',
                 'rgba(220, 38, 38, 0.8)',
                 'rgba(245, 158, 11, 0.8)'
             ],
             borderColor: [
-                'rgb(241, 90, 34)',
+                'rgb(22, 163, 74)',
                 'rgb(220, 38, 38)',
                 'rgb(245, 158, 11)'
             ],

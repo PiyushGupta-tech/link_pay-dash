@@ -2,29 +2,69 @@
 
 @section('css')
     <style>
-        /* RED & BLACK THEME - PayIn Report Clean Design */
+        /* WHITE THEME - Professional PayIn Report */
+        .payin-report-container { color: #1F2937; background: #FFFFFF; }
+        .payin-report-container .report-header h5 { color: #1F2937 !important; }
+        .payin-report-container .report-header p { color: #6B7280 !important; }
+        .payin-report-container .summary-card .count { color: #1F2937 !important; }
+        .payin-report-container .summary-card .amount { color: #16A34A !important; }
+        .payin-report-container .summary-card.card-dark .label,
+        .payin-report-container .summary-card.card-dark h6.label { color: #4B5563 !important; }
+        .payin-report-container .summary-card .label { color: #6B7280 !important; }
+        .payin-report-container .badge-live { color: #6B7280 !important; }
+        .payin-report-container .filter-title,
+        .payin-report-container .filter-panel span,
+        .payin-report-container .filter-form .form-label { color: #1F2937 !important; }
+        .payin-report-container .filter-btn,
+        .payin-report-container .filter-btn:link,
+        .payin-report-container .filter-btn:visited { color: #166534 !important; }
+        .payin-report-container .filter-btn:hover,
+        .payin-report-container .filter-btn:focus { color: #FFFFFF !important; background: #16A34A !important; }
+        .payin-report-container .filter-btn:hover i,
+        .payin-report-container .filter-btn:focus i { color: #FFFFFF !important; }
+        .payin-report-container .filter-btn.active,
+        .payin-report-container .filter-btn.active i { color: #FFFFFF !important; }
+        .payin-report-container .table-panel-actions,
+        .payin-report-container .table-panel-actions .export-btn { color: #4B5563 !important; }
+
         .payin-report-container {
-            background: var(--black);
-            padding: 1.5rem;
+            --primary-50: #F0FDF4;
+            --primary-100: #DCFCE7;
+            --primary-500: #16A34A;
+            --primary-600: #15803D;
+            --primary-700: #166534;
+            background: #FFFFFF;
+            padding: 1.75rem;
             min-height: 100vh;
+            position: relative;
+            overflow: hidden;
         }
+        .payin-report-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(22, 163, 74, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .payin-report-container > * { position: relative; z-index: 1; }
 
         /* Page Header */
         .report-header {
-            background: var(--dark-gray);
-            border: 1px solid var(--medium-gray);
-            border-left: 4px solid var(--primary-orange);
-            border-radius: 12px;
+            background: #FFFFFF;
+            border: 1px solid rgba(22, 163, 74, 0.2);
+            border-left: 4px solid var(--primary-500);
+            border-radius: 14px;
             padding: 1.5rem 2rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            margin-bottom: 1.75rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
         }
 
         .report-header h5 {
-            color: #FFFFFF;
+            color: #1F2937;
             font-weight: 700;
             font-size: 1.5rem;
             margin: 0;
+            letter-spacing: -0.02em;
         }
 
         /* Status Summary Cards */
@@ -36,102 +76,133 @@
         }
 
         .summary-card {
-            background: var(--dark-gray);
-            border: 1px solid var(--medium-gray);
-            border-radius: 12px;
+            background: #FFFFFF;
+            border: 1px solid rgba(22, 163, 74, 0.15);
+            border-radius: 14px;
             padding: 1.5rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-            border-left: 4px solid var(--primary-orange);
-            transition: transform 0.2s ease;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--primary-500);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
         .summary-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 16px rgba(241, 90, 34, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(22, 163, 74, 0.12);
         }
 
-        .summary-card.success { border-left-color: var(--primary-orange); }
-        .summary-card.pending { border-left-color: var(--light-orange); }
-        .summary-card.failed { border-left-color: var(--dark-red); }
+        .summary-card.success { border-left-color: #10B981; }
+        .summary-card.pending { border-left-color: #F59E0B; }
+        .summary-card.failed { border-left-color: #EF4444; }
 
         .summary-card .count {
             font-size: 2.5rem;
             font-weight: 700;
-            color: #FFFFFF;
+            color: #1F2937;
             margin-bottom: 0.35rem;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.02em;
         }
 
         .summary-card .amount {
             font-size: 1.1rem;
             font-weight: 600;
-            color: var(--primary-orange);
+            color: #16A34A;
             margin-bottom: 0.25rem;
         }
 
         .summary-card .label {
             font-size: 0.9rem;
             font-weight: 600;
-            color: #1F2937;
+            color: #6B7280;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
         
-        .summary-card h6.label {
-            color: #1F2937 !important;
-        }
+        .summary-card.card-dark .label,
+        .summary-card.card-dark h6.label { color: #4B5563 !important; }
+        .summary-card:not(.card-dark) h6.label { color: #1F2937 !important; }
 
-        /* Filter Section */
+        /* Filter Section - White */
         .filter-panel {
-            background: var(--dark-gray);
-            border: 1px solid var(--medium-gray);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            background: #FFFFFF;
+            border: 2px solid rgba(22, 163, 74, 0.35);
+            border-radius: 14px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
         }
 
         .filter-title {
-            color: #FFFFFF;
-            font-weight: 600;
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
+            color: #14532D;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.85rem;
+            letter-spacing: 0.02em;
+        }
+
+        .filter-title i {
+            color: #16A34A !important;
         }
 
         .filter-buttons {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
+            gap: 0.6rem;
+            margin-bottom: 1.25rem;
         }
 
         .filter-btn {
-            padding: 0.6rem 1.2rem;
-            border-radius: 8px;
-            font-weight: 600;
+            padding: 0.55rem 1.1rem;
+            border-radius: 10px;
+            font-weight: 700;
             font-size: 0.85rem;
             text-transform: uppercase;
-            border: 2px solid var(--primary-orange);
-            background: var(--black);
-            color: #FFFFFF;
+            letter-spacing: 0.04em;
+            border: 2px solid #16A34A;
+            background: #DCFCE7;
+            color: #166534;
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             display: inline-block;
         }
 
-        .filter-btn:hover {
-            background: var(--dark-gray);
-            color: #FFFFFF;
+        .filter-btn i {
+            color: inherit;
+            opacity: 0.95;
+        }
+
+        .filter-btn:hover,
+        .filter-btn:focus {
+            background: #16A34A !important;
+            color: #FFFFFF !important;
             text-decoration: none;
-            transform: translateY(-2px);
-            border-color: var(--light-orange);
+            transform: translateY(-1px);
+            border-color: #15803D;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+        }
+
+        .filter-btn:hover i,
+        .filter-btn:focus i {
+            color: #FFFFFF !important;
         }
 
         .filter-btn.active {
-            background: var(--black);
-            color: var(--primary-orange);
-            border-color: var(--primary-orange);
-            border-width: 3px;
-            font-weight: 700;
+            background: linear-gradient(135deg, #16A34A 0%, #15803D 100%) !important;
+            color: #FFFFFF !important;
+            border-color: #15803D;
+            box-shadow: 0 2px 12px rgba(22, 163, 74, 0.5);
+        }
+
+        .filter-btn.active i {
+            color: #FFFFFF !important;
+        }
+
+        @keyframes live-pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+            50% { opacity: 0.95; box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
+        }
+        .badge-live {
+            animation: live-pulse 2s ease-in-out infinite;
         }
 
         .filter-form .row {
@@ -139,24 +210,25 @@
         }
 
         .filter-form .form-label {
-            color: #FFFFFF;
+            color: #1F2937;
             font-weight: 500;
             margin-bottom: 0.5rem;
+            font-size: 0.9rem;
         }
 
         .filter-form .form-control {
-            background-color: var(--medium-gray);
-            border: 1px solid var(--primary-orange);
-            color: #FFFFFF;
-            border-radius: 8px;
-            padding: 0.6rem 1rem;
+            background-color: #FFFFFF;
+            border: 1px solid rgba(22, 163, 74, 0.25);
+            color: #1F2937;
+            border-radius: 10px;
+            padding: 0.65rem 1rem;
         }
 
         .filter-form .form-control:focus {
-            background-color: var(--dark-gray);
-            border-color: var(--primary-orange);
-            box-shadow: 0 0 0 0.2rem rgba(241, 90, 34, 0.25);
-            color: #FFFFFF;
+            background-color: #FFFFFF;
+            border-color: #16A34A;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+            color: #1F2937;
         }
 
         .filter-form .form-control::placeholder {
@@ -164,65 +236,72 @@
         }
 
         .filter-form .btn-primary {
-            background-color: var(--primary-orange);
-            border-color: var(--primary-orange);
+            background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+            border: none;
             color: #FFFFFF;
             font-weight: 600;
-            padding: 0.6rem 1.5rem;
+            padding: 0.65rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(22, 163, 74, 0.35);
         }
 
         .filter-form .btn-primary:hover {
-            background-color: var(--dark-red);
-            border-color: var(--dark-red);
+            background: linear-gradient(135deg, #15803D 0%, #166534 100%);
+            box-shadow: 0 4px 16px rgba(22, 163, 74, 0.4);
         }
 
         .filter-form .btn-secondary {
-            background-color: var(--medium-gray);
-            border-color: var(--medium-gray);
-            color: #FFFFFF;
+            background: #F0FDF4;
+            border: 1px solid rgba(22, 163, 74, 0.3);
+            color: #4B5563;
             font-weight: 600;
-            padding: 0.6rem 1.5rem;
+            padding: 0.65rem 1.5rem;
+            border-radius: 10px;
         }
 
         .filter-form .btn-secondary:hover {
-            background-color: var(--dark-gray);
-            border-color: var(--primary-orange);
+            background: #DCFCE7;
+            border-color: rgba(22, 163, 74, 0.5);
+            color: #1F2937;
         }
 
         /* Table Section */
         .table-panel {
-            background: var(--dark-gray);
-            border: 1px solid var(--medium-gray);
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            background: #FFFFFF;
+            border: 1px solid rgba(22, 163, 74, 0.15);
+            border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
             overflow: hidden;
         }
 
         .export-btn {
-            background: transparent;
-            border: 1px solid var(--primary-orange);
-            color: #fff;
-            padding: 0.5rem 1.25rem;
-            border-radius: 8px;
+            background: #F0FDF4;
+            border: 1px solid rgba(22, 163, 74, 0.35);
+            color: #4B5563;
+            padding: 0.55rem 1.35rem;
+            border-radius: 10px;
             font-weight: 600;
+            font-size: 0.9rem;
             text-decoration: none;
-            transition: all 0.2s ease;
+            transition: all 0.25s ease;
         }
 
         .export-btn:hover {
-            background: var(--primary-orange);
-            color: #111827;
+            background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+            color: #FFFFFF;
             text-decoration: none;
+            border-color: transparent;
         }
 
         .table-panel-actions {
             padding: 1.25rem 1.5rem;
             text-align: end;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid #E5E7EB;
         }
 
         .table-panel-body {
             padding: 0;
+            background: #FFFFFF;
         }
         .ledger-table {
             width: 100%;
@@ -240,10 +319,15 @@
         }
         .ledger-table tbody td {
             padding: 0.75rem;
-            border-bottom: 1px solid #F3F4F6;
+            border-bottom: 1px solid #E5E7EB;
             font-size: 0.9rem;
             vertical-align: middle;
             transition: all 0.2s ease;
+            background: #FFFFFF;
+            color: #1F2937;
+        }
+        .ledger-table tbody tr:hover td {
+            background: #F9FAFB;
         }
         .ledger-table tbody td.amount-cell {
             color: #1F2937;
@@ -393,76 +477,83 @@
             color: #9CA3AF !important;
         }
 
-        /* DataTable Overrides */
-        .dataTables_wrapper {
-            color: #FFFFFF;
+        /* DataTable Overrides - visible text on white table area */
+        .table-panel-body .dataTables_wrapper {
+            color: #4B5563;
         }
 
         .dataTables_wrapper .dataTables_length,
         .dataTables_wrapper .dataTables_filter {
-            color: #FFFFFF;
+            color: #4B5563;
             margin-bottom: 1rem;
         }
 
         .dataTables_wrapper .dataTables_length label,
         .dataTables_wrapper .dataTables_filter label {
-            color: #FFFFFF;
+            color: #1F2937;
             font-weight: 500;
         }
 
         .dataTables_wrapper .dataTables_length select,
         .dataTables_wrapper .dataTables_filter input {
-            background-color: var(--medium-gray);
-            border: 1px solid var(--primary-orange);
-            color: #FFFFFF;
-            border-radius: 6px;
+            background-color: #FFFFFF;
+            border: 1px solid #D1D5DB;
+            color: #1F2937;
+            border-radius: 8px;
             padding: 0.4rem 0.6rem;
             margin: 0 0.5rem;
         }
 
         .dataTables_wrapper .dataTables_info {
-            color: #FFFFFF;
+            color: #4B5563 !important;
         }
 
         .dataTables_wrapper .dataTables_paginate {
-            color: #FFFFFF;
+            color: #4B5563 !important;
         }
-
         .dataTables_wrapper .dataTables_paginate .paginate_button {
-            color: #FFFFFF !important;
-            background: var(--medium-gray);
-            border: 1px solid var(--primary-orange);
+            color: #1F2937 !important;
+            background: #F3F4F6;
+            border: 1px solid #D1D5DB;
             border-radius: 6px;
             margin: 0 2px;
         }
 
         .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
-            background: var(--primary-orange) !important;
-            color: #FFFFFF !important;
-            border-color: var(--primary-orange);
+            background: #E5E7EB !important;
+            color: #1F2937 !important;
+            border-color: #9CA3AF;
         }
 
         .dataTables_wrapper .dataTables_paginate .paginate_button.current {
-            background: var(--primary-orange) !important;
+            background: #16A34A !important;
             color: #FFFFFF !important;
-            border-color: var(--primary-orange);
+            border-color: #16A34A !important;
         }
 
         .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
-            color: #666 !important;
-            background: var(--black);
+            color: #9CA3AF !important;
+            background: #F3F4F6;
         }
 
-        /* Table Styling */
-        .table {
+        /* Table - ensure visible text on white background */
+        .table-panel-body .table,
+        .payin-report-container .table-panel-body .table {
             width: 100%;
             margin-bottom: 0;
-            color: #FFFFFF;
+            color: #1F2937 !important;
+        }
+        .table-panel-body .table td,
+        .table-panel-body .table th,
+        .payin-report-container .table-panel-body .table td,
+        .payin-report-container .table-panel-body .table th {
+            color: #1F2937 !important;
         }
         
-        .table thead th {
-            background-color: var(--black);
-            color: var(--primary-orange);
+        /* Payin report table - light background, dark text */
+        .table-panel-body .table thead th {
+            background-color: #F9FAFB !important;
+            color: #4B5563 !important;
             font-weight: 600;
             padding: 1rem 0.75rem;
             border: none;
@@ -472,24 +563,16 @@
             white-space: nowrap;
         }
 
-        .table tbody td {
+        .table-panel-body .table tbody td {
             padding: 1rem 0.75rem;
             vertical-align: middle;
-            border-bottom: 1px solid var(--medium-gray);
-            color: #FFFFFF;
-            background: transparent;
+            border-bottom: 1px solid #E5E7EB;
+            color: #1F2937 !important;
+            background: #FFFFFF !important;
         }
 
-        .table tbody tr {
-            background: transparent;
-        }
-
-        .table tbody tr:nth-child(even) {
-            background: rgba(241, 90, 34, 0.03);
-        }
-
-        .table tbody tr:hover {
-            background: rgba(241, 90, 34, 0.1);
+        .table-panel-body .table tbody tr:hover td {
+            background: #F9FAFB !important;
         }
 
         /* Status Badges */
@@ -568,6 +651,17 @@
 
 @section('content')
 <div class="payin-report-container">
+    <!-- Page Title -->
+    <div class="report-header d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+            <h5 class="mb-1"><i class="fas fa-chart-line mr-2" style="color: #16A34A !important;"></i>Payin Report</h5>
+            <p class="mb-0" style="font-size: 0.9rem; color: #6B7280 !important;">Transaction overview, analytics & filters</p>
+        </div>
+        <div class="text-right">
+            <span class="badge badge-live px-3 py-2" style="background: #F0FDF4; color: #16A34A; font-weight: 600; border: 1px solid rgba(22,163,74,0.3);">Live</span>
+        </div>
+    </div>
+
     @php
         $statusSummary = $statusSummary ?? [
             'success' => ['count' => 0, 'amount' => 0],
@@ -598,19 +692,19 @@
                 
                     <!-- Status Summary Cards -->
     <div class="status-summary-row">
-        <div class="summary-card success">
-            <div class="count">{{ number_format($statusSummary['success']['count']) }}</div>
-            <div class="amount">₹{{ number_format($statusSummary['success']['amount'], 2) }}</div>
+        <div class="summary-card card-dark success">
+            <div class="count" data-count="{{ (int) $statusSummary['success']['count'] }}">0</div>
+            <div class="amount">₹<span data-amount="{{ (float) $statusSummary['success']['amount'] }}">0.00</span></div>
             <div class="label">Successful Transactions</div>
                                 </div>
-        <div class="summary-card pending">
-            <div class="count">{{ number_format($statusSummary['pending']['count']) }}</div>
-            <div class="amount">₹{{ number_format($statusSummary['pending']['amount'], 2) }}</div>
+        <div class="summary-card card-dark pending">
+            <div class="count" data-count="{{ (int) $statusSummary['pending']['count'] }}">0</div>
+            <div class="amount">₹<span data-amount="{{ (float) $statusSummary['pending']['amount'] }}">0.00</span></div>
             <div class="label">Pending Transactions</div>
                             </div>
-        <div class="summary-card failed">
-            <div class="count">{{ number_format($statusSummary['failed']['count']) }}</div>
-            <div class="amount">₹{{ number_format($statusSummary['failed']['amount'], 2) }}</div>
+        <div class="summary-card card-dark failed">
+            <div class="count" data-count="{{ (int) $statusSummary['failed']['count'] }}">0</div>
+            <div class="amount">₹<span data-amount="{{ (float) $statusSummary['failed']['amount'] }}">0.00</span></div>
             <div class="label">Failed Transactions</div>
                         </div>
                     </div>
@@ -627,20 +721,20 @@
         // dd($analytics);
     @endphp
     <div class="status-summary-row" style="margin-top: 1.5rem;">
-        <div class="summary-card" style="border-left-color: #10B981; background: #F0FDF4;">
-            <div class="count" style="color: #1F2937;">{{ number_format($successRate, 1) }}%</div>
+        <div class="summary-card card-dark" style="border-left-color: #10B981; background: linear-gradient(145deg, rgba(16,185,129,0.12) 0%, rgba(35,25,55,0.95) 100%);">
+            <div class="count" style="color: #6EE7B7;">{{ number_format($successRate, 1) }}%</div>
             <div class="amount" style="color: #10B981;">Success Rate</div>
-            <div class="label" style="color: #1F2937;">Transaction Success Rate</div>
+            <div class="label" style="color: #6B7280;">Transaction Success Rate</div>
         </div>
-        <div class="summary-card" style="border-left-color: #3B82F6; background: #EFF6FF;">
-            <div class="count" style="color: #1F2937;">₹{{ number_format($avgTransactionAmount, 2) }}</div>
-            <div class="amount" style="color: #3B82F6;">Average Amount</div>
-            <div class="label" style="color: #1F2937;">Per Transaction</div>
+        <div class="summary-card card-dark" style="border-left-color: #6366F1; background: linear-gradient(145deg, rgba(99,102,241,0.12) 0%, rgba(35,25,55,0.95) 100%);">
+            <div class="count" style="color: #A5B4FC;">₹{{ number_format($avgTransactionAmount, 2) }}</div>
+            <div class="amount" style="color: #6366F1;">Average Amount</div>
+            <div class="label" style="color: #6B7280;">Per Transaction</div>
         </div>
-        <div class="summary-card" style="border-left-color: #8B5CF6; background: #F5F3FF;">
+        <div class="summary-card card-dark" style="border-left-color: #8B5CF6; background: linear-gradient(145deg, rgba(124,58,237,0.15) 0%, rgba(35,25,55,0.95) 100%);">
             <div class="count" style="color: #1F2937;">{{ number_format($totalTransactions) }}</div>
-            <div class="amount" style="color: #8B5CF6;">Total Transactions</div>
-            <div class="label" style="color: #1F2937;">All Status Combined</div>
+            <div class="amount" style="color: #6B7280;">Total Transactions</div>
+            <div class="label" style="color: #6B7280;">All Status Combined</div>
         </div>
     </div>
 
@@ -698,9 +792,13 @@
                         </div>
                     </div>
 
-    <!-- Filter Panel -->
+    <!-- Filters -->
     <div class="filter-panel">
-        <h6 class="filter-title"><i class="fas fa-filter" style="margin-right: 0.5rem;"></i>Filter by Status</h6>
+        <div class="d-flex align-items-center mb-3 filter-panel-head" style="border-bottom: 2px solid rgba(22, 163, 74, 0.4); padding-bottom: 0.75rem;">
+            <i class="fas fa-sliders-h mr-2" style="color: #16A34A;"></i>
+            <span style="color: #14532D; font-weight: 800; font-size: 1.1rem; letter-spacing: 0.02em;">Filters</span>
+        </div>
+        <h6 class="filter-title"><i class="fas fa-tasks" style="margin-right: 0.5rem;"></i>Status</h6>
         
         <div class="filter-buttons">
             <a href="{{ $statusUrl(null) }}" class="filter-btn {{ !request('status_filter') ? 'active' : '' }}">
@@ -717,9 +815,9 @@
                         </a>
                     </div>
 
-        <hr style="border-color: var(--medium-gray); margin: 1.5rem 0;">
+        <hr style="border-color: rgba(22, 163, 74, 0.35); border-width: 1px; margin: 1.25rem 0;">
 
-        <h6 class="filter-title"><i class="fas fa-calendar-day" style="margin-right: 0.5rem;"></i>Quick Date Filters</h6>
+        <h6 class="filter-title"><i class="fas fa-calendar-day" style="margin-right: 0.5rem;"></i>Quick Date</h6>
         <div class="filter-buttons">
             <a href="{{ request()->fullUrlWithQuery(['period' => 'today']) }}" class="filter-btn {{ request('period', $period ?? 'all') === 'today' ? 'active' : '' }}">
                 <i class="fas fa-sun" style="margin-right: 0.5rem;"></i>Today
@@ -735,32 +833,32 @@
                         </a>
                     </div>
 
-        <hr style="border-color: var(--medium-gray); margin: 1.5rem 0;">
+        <hr style="border-color: rgba(22, 163, 74, 0.35); border-width: 1px; margin: 1.25rem 0;">
 
-        <h6 class="filter-title"><i class="fas fa-calendar-alt" style="margin-right: 0.5rem;"></i>Filter by Date & Search</h6>
+        <h6 class="filter-title"><i class="fas fa-calendar-alt" style="margin-right: 0.5rem;"></i>Date range & Search</h6>
         
                         <form action="{{ url()->current() }}" method="GET" class="filter-form">
                             @if(request('status_filter'))
-                                <input type="hidden" name="status_filter" value="{{ request('status_filter') }}">
+                                <input type="hidden" id="status_filter" name="status_filter" value="{{ request('status_filter') }}">
                             @endif
                             @if(request('period'))
-                                <input type="hidden" name="period" value="{{ request('period') }}">
+                                <input type="hidden" id="period" name="period" value="{{ request('period') }}">
                             @endif
             
             <div class="row g-3">
                             <div class="col-md-4">
-                    <label for="from_date" class="form-label">From Date:</label>
-                    <input type="text" class="form-control" id="from_date" name="from_date" 
+                    <label for="from_date" class="form-label">From Date</label>
+                    <input type="text" class="form-control" id="from_date" name="from_date" aria-label="From Date"
                            value="{{ request('from_date') }}" placeholder="Select From Date">
                             </div>
                             <div class="col-md-4">
-                    <label for="to_date" class="form-label">To Date:</label>
-                    <input type="text" class="form-control" id="to_date" name="to_date" 
+                    <label for="to_date" class="form-label">To Date</label>
+                    <input type="text" class="form-control" id="to_date" name="to_date" aria-label="To Date"
                            value="{{ request('to_date') }}" placeholder="Select To Date">
                             </div>
                                 <div class="col-md-4">
-                    <label for="search_query" class="form-label">Search:</label>
-                    <input type="text" class="form-control" id="search_query" name="search" 
+                    <label for="search_query" class="form-label">Search</label>
+                    <input type="text" class="form-control" id="search_query" name="search" aria-label="Search by Transaction ID or UTR"
                            value="{{ request('search', request('search_query')) }}" placeholder="Transaction ID or UTR No.">
                                 </div>
             </div>
@@ -894,15 +992,49 @@
         
         // Chart Colors
         const chartColors = {
-            primary: '#F15A22',
+            primary: '#16A34A',
             success: '#10B981',
             warning: '#F59E0B',
             danger: '#EF4444',
-            info: '#3B82F6',
-            purple: '#8B5CF6',
-            orange: '#F97316',
+            info: '#6366F1',
+            purple: '#22C55E',
+            orange: '#16A34A',
         };
+        function fixDataTablesA11y() {
+            $('.dataTables_wrapper').each(function() {
+                var w = $(this);
+                var tableId = w.find('table').attr('id') || 'payinReportTable';
+                w.find('.dataTables_length select').attr('id', tableId + '_length').attr('name', tableId + '_length');
+                w.find('.dataTables_length label').attr('for', tableId + '_length');
+                w.find('.dataTables_filter input').attr('id', tableId + '_filter').attr('name', tableId + '_filter');
+                w.find('.dataTables_filter label').attr('for', tableId + '_filter');
+            });
+        }
+        function animateSummaryNumbers() {
+            var duration = 800;
+            var countEls = $('.status-summary-row .summary-card .count[data-count]');
+            countEls.each(function() {
+                var el = $(this);
+                var end = parseInt(el.data('count'), 10) || 0;
+                var start = 0;
+                var startTime = null;
+                function step(timestamp) {
+                    if (!startTime) startTime = timestamp;
+                    var progress = Math.min((timestamp - startTime) / duration, 1);
+                    var ease = 1 - Math.pow(1 - progress, 2);
+                    el.text(Math.floor(start + (end - start) * ease).toLocaleString('en-IN'));
+                    if (progress < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+            });
+            $('.status-summary-row .summary-card .amount [data-amount]').each(function() {
+                var el = $(this);
+                var end = parseFloat(el.data('amount')) || 0;
+                el.text(end.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+            });
+        }
         $(document).ready(function() {
+            animateSummaryNumbers();
             // Initialize Flatpickr for date inputs
             flatpickr("#from_date", {
                 dateFormat: "Y-m-d"
@@ -955,7 +1087,29 @@
                             { "className": "text-right", "targets": [3, 4, 5] }
                         ],
                         "autoWidth": false,
-                        "retrieve": true
+                        "retrieve": true,
+                        "initComplete": function() {
+                            var fixDtA11y = function() {
+                                var wrapper = $('#payinReportTable').closest('.dataTables_wrapper');
+                                var lengthLabel = wrapper.find('.dataTables_length label');
+                                var lengthSelect = wrapper.find('.dataTables_length select');
+                                var filterLabel = wrapper.find('.dataTables_filter label');
+                                var filterInput = wrapper.find('.dataTables_filter input');
+                                if (lengthSelect.length) {
+                                    lengthSelect.attr('id', 'payinReportTable_length');
+                                    lengthSelect.attr('name', 'payinReportTable_length');
+                                    if (lengthLabel.length) lengthLabel.attr('for', 'payinReportTable_length');
+                                }
+                                if (filterInput.length) {
+                                    filterInput.attr('id', 'payinReportTable_filter');
+                                    filterInput.attr('name', 'payinReportTable_filter');
+                                    if (filterLabel.length) filterLabel.attr('for', 'payinReportTable_filter');
+                                }
+                            };
+                            fixDtA11y.call(this);
+                            var t = this;
+                            setTimeout(function() { try { fixDtA11y.call(t); } catch(e) {} }, 0);
+                        }
                     });
 
                     // Update row numbers on order/search/draw
@@ -965,6 +1119,8 @@
                             cell.innerHTML = start + i + 1;
                         });
                     }).draw();
+                    fixDataTablesA11y();
+                    setTimeout(fixDataTablesA11y, 100);
                 }
             }
             
@@ -999,6 +1155,15 @@
                 console.error('Chart.js is not loaded');
                 return;
             }
+            // Destroy existing charts before reusing canvas (avoids "Canvas is already in use")
+            function destroyChartIfExists(canvasId) {
+                const el = document.getElementById(canvasId);
+                if (el) {
+                    const existing = Chart.getChart(el);
+                    if (existing) existing.destroy();
+                }
+            }
+            ['dailyTrendChart', 'modeDistributionChart', 'hourlyChart', 'statusChart', 'periodChart'].forEach(destroyChartIfExists);
             
             console.log('Analytics Data:', analyticsData);
             
@@ -1325,22 +1490,8 @@
                 });
             }
         }
-     </script>
-@endsection
-
-
-        const analyticsData = @json($analytics ?? []);
         
-        // Chart Colors
-        const chartColors = {
-            primary: '#F15A22',
-            success: '#10B981',
-            warning: '#F59E0B',
-            danger: '#EF4444',
-            info: '#3B82F6',
-            purple: '#8B5CF6',
-            orange: '#F97316',
-        };
+        // Reuse analyticsData and chartColors from above
         $(document).ready(function() {
             // Initialize Flatpickr for date inputs
             flatpickr("#from_date", {
@@ -1394,7 +1545,29 @@
                             { "className": "text-right", "targets": [3, 4, 5] }
                         ],
                         "autoWidth": false,
-                        "retrieve": true
+                        "retrieve": true,
+                        "initComplete": function() {
+                            var fixDtA11y = function() {
+                                var wrapper = $('#payinReportTable').closest('.dataTables_wrapper');
+                                var lengthLabel = wrapper.find('.dataTables_length label');
+                                var lengthSelect = wrapper.find('.dataTables_length select');
+                                var filterLabel = wrapper.find('.dataTables_filter label');
+                                var filterInput = wrapper.find('.dataTables_filter input');
+                                if (lengthSelect.length) {
+                                    lengthSelect.attr('id', 'payinReportTable_length');
+                                    lengthSelect.attr('name', 'payinReportTable_length');
+                                    if (lengthLabel.length) lengthLabel.attr('for', 'payinReportTable_length');
+                                }
+                                if (filterInput.length) {
+                                    filterInput.attr('id', 'payinReportTable_filter');
+                                    filterInput.attr('name', 'payinReportTable_filter');
+                                    if (filterLabel.length) filterLabel.attr('for', 'payinReportTable_filter');
+                                }
+                            };
+                            fixDtA11y.call(this);
+                            var t = this;
+                            setTimeout(function() { try { fixDtA11y.call(t); } catch(e) {} }, 0);
+                        }
                     });
 
                     // Update row numbers on order/search/draw
@@ -1404,6 +1577,8 @@
                             cell.innerHTML = start + i + 1;
                         });
                     }).draw();
+                    fixDataTablesA11y();
+                    setTimeout(fixDataTablesA11y, 100);
                 }
             }
             
@@ -1438,6 +1613,15 @@
                 console.error('Chart.js is not loaded');
                 return;
             }
+            // Destroy existing charts before reusing canvas (avoids "Canvas is already in use")
+            function destroyChartIfExists(canvasId) {
+                const el = document.getElementById(canvasId);
+                if (el) {
+                    const existing = Chart.getChart(el);
+                    if (existing) existing.destroy();
+                }
+            }
+            ['dailyTrendChart', 'modeDistributionChart', 'hourlyChart', 'statusChart', 'periodChart'].forEach(destroyChartIfExists);
             
             console.log('Analytics Data:', analyticsData);
             

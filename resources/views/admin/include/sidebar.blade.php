@@ -1,7 +1,7 @@
 <nav class="sidebar">
     <div class="sidebar-header">
         <a href="/admin/dashboard" class="sidebar-brand d-flex align-items-center justify-content-center">
-            <img src="/assets-home/images/logo/logo.jpeg" alt="{{ setting('app_name') }} Logo" class="sidebar-logo">
+            <img src="{{ asset('assets-home/images/logo/linkpay-logo-green.png') }}" alt="LinkPay Logo" class="sidebar-logo" style="max-width: 240px; max-height: 100px; width: 100%; height: auto; object-fit: contain;">
         </a>
         {{-- Sidebar Toggler: Positioned absolutely on the right --}}
         <div class="sidebar-toggler not-active">

@@ -1,37 +1,40 @@
 @extends('user.layout.auth') {{-- EXTENDS THE NEW AUTH LAYOUT --}}
 
 @section('content')
+    <p class="text-muted small mb-2">Member / Merchant login — you will see only your dashboard and your referred merchants.</p>
     <form class="forms-sample" id="loginform">
         @csrf
         <div class="mb-3">
-            {{-- Label is technically hidden by CSS but good for accessibility --}}
-            <label for="username" class="form-label">Merchant ID</label>
+            <label for="username" class="form-label">Merchant ID or Email</label>
             <input type="text" class="form-control" id="username" name="username"
                 placeholder="Enter your email or Merchant ID" required autocomplete="username">
         </div>
         <div class="mb-3">
-            {{-- Label is technically hidden by CSS but good for accessibility --}}
             <label for="userPassword" class="form-label">Password</label>
             <input type="password" class="form-control" id="userPassword" name="password"
                 autocomplete="current-password" placeholder="Enter your password" required>
         </div>
-        {{-- Razorpay's design doesn't show "Remember Me" checkbox on first screen --}}
-        {{-- You can uncomment this if you absolutely need it, but it deviates from the inspiration --}}
-        {{-- <div class="form-check mb-3">
-            <input type="checkbox" class="form-check-input" id="rememberMeCheck" name="remember">
-            <label class="form-check-label" for="rememberMeCheck">
-                Remember me
-            </label>
-        </div> --}}
+        <div class="mb-3">
+            <button type="button" class="btn btn-primary" id="toggleReferralCode" aria-expanded="false">
+                <i class="fas fa-tag mr-1"></i> Have a referral code?
+            </button>
+            <div id="referralCodeWrap" class="mt-2" style="display: none;">
+                <label for="referral_code" class="form-label small mb-1">Referral code (optional)</label>
+                <input type="text" class="form-control form-control-sm" id="referral_code" name="referral_code"
+                    placeholder="Enter referral code (e.g. LP001, REF20CODE)" autocomplete="off">
+            </div>
+        </div>
         <div>
-            <button class="btn btn-primary" type="submit">Continue</button> {{-- Changed text to "Continue" --}}
+            <button class="btn btn-primary" type="submit">Continue</button>
         </div>
 
-        <p class="form-footer-legal-text">
-            By continuing you agree to our <a href="#">privacy policy</a> and <a href="#">terms of use</a>
-            {{-- Replace # with actual links to your policy and terms --}}
-        </p>
+        <hr class="my-3">
+        <p class="small text-muted mb-1">Administrator?</p>
+        <a href="{{ url('/admin') }}" class="btn btn-primary">Admin Login</a>
 
+        <p class="form-footer-legal-text mt-3">
+            By continuing you agree to our <a href="#">privacy policy</a> and <a href="#">terms of use</a>
+        </p>
     </form>
 @endsection
 
@@ -73,11 +76,15 @@
                     var submitBtn = $(form).find('button[type=submit]');
                     submitBtn.prop('disabled', true).html('Logging in...');
 
+                    var formData = new FormData(form);
+                    var refCode = $('#referral_code').val();
+                    if (refCode) formData.set('referral_code', refCode);
+
                     // Make AJAX request
                     $.ajax({
                         type: 'POST',
                         url: "{{ url('/login') }}",
-                        data: new FormData(form),
+                        data: formData,
                         contentType: false,
                         cache: false,
                         processData: false,
@@ -121,5 +128,22 @@
                 }
             });
         });
+        $('#toggleReferralCode').on('click', function(e) {
+            e.preventDefault();
+            var wrap = $('#referralCodeWrap');
+            var visible = wrap.is(':visible');
+            wrap.slideToggle(200);
+            $(this).attr('aria-expanded', !visible);
+        });
+        // If URL has ?ref=CODE, show referral field and pre-fill (e.g. /login?ref=REF20CODE)
+        (function() {
+            var params = new URLSearchParams(window.location.search);
+            var ref = params.get('ref');
+            if (ref && ref.trim()) {
+                $('#referral_code').val(ref.trim());
+                $('#referralCodeWrap').show();
+                $('#toggleReferralCode').attr('aria-expanded', 'true');
+            }
+        })();
     </script>
 @endsection

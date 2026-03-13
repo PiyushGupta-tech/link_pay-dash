@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UrbanPay/Dhankubera Payment - Frontend Example</title>
+    <title>UrbanPay/LinkPay Payment - Frontend Example</title>
     <style>
         * {
             margin: 0;
@@ -115,7 +115,7 @@
 </head>
 <body>
     <div class="container">
-        <h1>💳 UrbanPay/Dhankubera Payment</h1>
+        <h1>💳 UrbanPay/LinkPay Payment</h1>
         <p class="subtitle">Frontend integration example</p>
 
         <form id="paymentForm" onsubmit="handlePayment(event)">
@@ -133,7 +133,7 @@
             </div>
             <div class="form-group">
                 <label>Order ID:</label>
-                <input type="text" id="orderid" placeholder="dhankuberaPayin00001234" required>
+                <input type="text" id="orderid" placeholder="linkpayPayin00001234" required>
             </div>
             <div class="form-group">
                 <label>API Token:</label>
@@ -172,7 +172,7 @@ async function initiatePayment() {
             amount: '100',
             mobile: '9112345678',
             name: 'Customer Name',
-            orderid: 'dhankuberaPayin00001234',
+            orderid: 'linkpayPayin00001234',
             callback_url: 'https://YOURDOMAIN.COM/callback'
         })
     });
@@ -188,7 +188,7 @@ async function initiatePayment() {
     </div>
 
     <script>
-        const API_BASE = 'https://merchant.dhankubera.com/api/pg/urbanpay';
+        const API_BASE = 'https://merchant.linkpay.com/api/pg/urbanpay';
 
         async function handlePayment(event) {
             event.preventDefault();
@@ -283,7 +283,7 @@ async function initiatePayment() {
         // Auto-fill default values on page load
         window.addEventListener('DOMContentLoaded', () => {
             // Generate random order ID
-            document.getElementById('orderid').value = 'dhankuberaPayin' + Date.now().toString().slice(-10);
+            document.getElementById('orderid').value = 'linkpayPayin' + Date.now().toString().slice(-10);
             
             // Set default callback URL (can be overridden)
             if (!document.getElementById('callback_url').value) {
